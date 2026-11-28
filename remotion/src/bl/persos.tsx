@@ -870,3 +870,131 @@ export const Tele: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: nu
     </Perso>
   );
 };
+
+// ---- Abonnements (29 nov. 2026) : Casque, Haltère, Nuage, Fantôme ; Lettre au Père Noël -------------------------
+/** Casque audio générique (abonnement musique) : notes qui flottent, coussinets qui pulsent. */
+export const Casque: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number}> = ({expr = 'happy', talk, look = 0, ...p}) => {
+  const f = useCurrentFrame();
+  const pulse = 1 + 0.04 * Math.sin(f / 4);
+  return (
+    <Perso {...p} ratio={1} seed={131}>
+      <svg viewBox="0 0 600 600" width="100%" height="100%" style={{overflow: 'visible'}}>
+        {[0, 1, 2].map((i) => {
+          const k = ((f + i * 25) % 75) / 75;
+          return <text key={i} x={470 + i * 30 + Math.sin(f / 6 + i) * 14} y={190 - k * 170} fontSize={64} fill={[YEL, CYAN, '#FF8FD0'][i]}
+            opacity={1 - k} fontFamily="Inter" fontWeight={900} stroke={K} strokeWidth={5} paintOrder="stroke">♪</text>;
+        })}
+        <path d="M 110 330 Q 110 70 300 70 Q 490 70 490 330" fill="none" stroke={K} strokeWidth={56} strokeLinecap="round" />
+        <path d="M 110 330 Q 110 70 300 70 Q 490 70 490 330" fill="none" stroke="#FF5FA0" strokeWidth={36} strokeLinecap="round" />
+        <circle cx={300} cy={350} r={150} fill="#FFD9E8" stroke={K} strokeWidth={12} />
+        {[-1, 1].map((sd) => (
+          <g key={sd} transform={`translate(${300 + sd * 200} 370) scale(${pulse})`}>
+            <rect x={-62} y={-105} width={124} height={210} rx={56} fill="#FF5FA0" stroke={K} strokeWidth={12} />
+            <rect x={-36} y={-75} width={72} height={150} rx={34} fill="#C2307A" />
+          </g>
+        ))}
+        <Face cx={300 + look * 5} cy={340} s={1.05} expr={expr} talk={talk} look={look} seed={131} gap={52} />
+      </svg>
+    </Perso>
+  );
+};
+
+/** Haltère (abonnement salle de sport), un peu poussiéreuse : toile d'araignée et étiquette « dernière visite ». */
+export const Haltere: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number; note?: string}> = (
+  {expr = 'worry', talk, look = 0, note, ...p},
+) => {
+  const f = useCurrentFrame();
+  return (
+    <Perso {...p} ratio={0.75} seed={137}>
+      <svg viewBox="0 0 640 480" width="100%" height="100%" style={{overflow: 'visible'}}>
+        <rect x={140} y={215} width={360} height={60} rx={20} fill="#9AA3B8" stroke={K} strokeWidth={10} />
+        {[-1, 1].map((sd) => (
+          <g key={sd}>
+            <rect x={320 + sd * 215 - 55} y={90} width={110} height={310} rx={30} fill="#3D4A6E" stroke={K} strokeWidth={12} />
+            <rect x={320 + sd * 215 - 55 + (sd > 0 ? 110 : -40)} y={150} width={40} height={190} rx={14} fill="#2A3352" stroke={K} strokeWidth={10} />
+          </g>
+        ))}
+        <circle cx={320} cy={245} r={120} fill="#C9D2E6" stroke={K} strokeWidth={12} />
+        <g opacity={0.8} stroke="white" strokeWidth={3} fill="none">
+          <path d="M 105 95 L 165 160 M 105 95 L 120 175 M 105 95 L 175 115" />
+          <path d="M 125 125 Q 140 120 145 135 M 115 150 Q 135 145 140 160" />
+        </g>
+        <Face cx={320 + look * 5} cy={240} s={0.95} expr={expr} talk={talk} look={look} seed={137} gap={46} />
+        {note ? <text x={320} y={470} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={40} fill={YEL}
+          stroke={K} strokeWidth={9} paintOrder="stroke" transform={`rotate(${Math.sin(f / 10) * 2} 320 450)`}>{note}</text> : null}
+      </svg>
+    </Perso>
+  );
+};
+
+/** Nuage (abonnement de stockage photos) : petites photos qui tournent autour. */
+export const Nuage: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number}> = ({expr = 'cool', talk, look = 0, ...p}) => {
+  const f = useCurrentFrame();
+  return (
+    <Perso {...p} ratio={0.8} seed={139} bob={1.4}>
+      <svg viewBox="0 0 640 512" width="100%" height="100%" style={{overflow: 'visible'}}>
+        {[0, 1, 2, 3].map((i) => {
+          const a = f / 22 + (i * Math.PI) / 2;
+          return (
+            <g key={i} transform={`translate(${320 + Math.cos(a) * 300} ${270 + Math.sin(a) * 120}) rotate(${Math.cos(a) * 15})`}>
+              <rect x={-38} y={-30} width={76} height={60} rx={8} fill="white" stroke={K} strokeWidth={6} />
+              <rect x={-30} y={-22} width={60} height={36} rx={4} fill={['#FFB25F', CYAN, '#9AE07A', '#FF8FD0'][i]} />
+              <path d="M -18 6 l 8 -10 l 8 10 Z" fill={K} opacity={0.6} />
+            </g>
+          );
+        })}
+        <path d="M 150 400 Q 60 400 70 320 Q 80 245 165 250 Q 170 130 300 130 Q 400 130 430 215 Q 560 200 570 310 Q 575 400 480 400 Z"
+          fill="#EAF6FF" stroke={K} strokeWidth={12} strokeLinejoin="round" />
+        <ellipse cx={260} cy={190} rx={70} ry={20} fill="white" />
+        <Face cx={320 + look * 5} cy={300} s={1.0} expr={expr} talk={talk} look={look} seed={139} gap={56} />
+      </svg>
+    </Perso>
+  );
+};
+
+/** Fantôme (l'essai gratuit oublié) : drap translucide qui ondule, étiquette « ESSAI GRATUIT ». */
+export const Fantome: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number; alpha?: number}> = (
+  {expr = 'happy', talk, look = 0, alpha = 0.92, ...p},
+) => {
+  const f = useCurrentFrame();
+  const w = Math.sin(f / 5) * 18;
+  return (
+    <Perso {...p} ratio={1.1} seed={149} bob={2}>
+      <svg viewBox="0 0 560 616" width="100%" height="100%" style={{overflow: 'visible', opacity: alpha}}>
+        <path d={`M 90 560 L 90 260 Q 90 60 280 60 Q 470 60 470 260 L 470 560 Q ${430 + w} 520 400 570 Q ${360 - w} 610 330 560 Q ${300 + w} 520 260 570 Q ${220 - w} 610 190 560 Q ${150 + w} 520 90 560 Z`}
+          fill="#F1EEFF" stroke={K} strokeWidth={12} strokeLinejoin="round" />
+        <path d="M 130 250 Q 140 120 260 100" fill="none" stroke="white" strokeWidth={20} strokeLinecap="round" opacity={0.8} />
+        <rect x={150} y={420} width={260} height={64} rx={14} fill={YEL} stroke={K} strokeWidth={7} transform="rotate(-5 280 452)" />
+        <text x={280} y={466} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill={K} transform="rotate(-5 280 452)">ESSAI GRATUIT</text>
+        <Face cx={280 + look * 5} cy={260} s={1.05} expr={expr} talk={talk} look={look} seed={149} gap={56} />
+      </svg>
+    </Perso>
+  );
+};
+
+/** Lettre au Père Noël qui parle : feuille d'écolier, écriture au feutre, dessins ; `lines` s'écrivent une à une. */
+export const Lettre: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number; lines?: string[]; shown?: number;
+  crossed?: number[]; ps?: boolean}> = ({expr = 'happy', talk, look = 0, lines = [], shown = 0, crossed = [], ps = false, ...p}) => {
+  const f = useCurrentFrame();
+  return (
+    <Perso {...p} ratio={1.3} seed={151} bob={0.6}>
+      <svg viewBox="0 0 600 780" width="100%" height="100%" style={{overflow: 'visible'}}>
+        <g transform={`rotate(${-3 + Math.sin(f / 14) * 1.2} 300 390)`}>
+          <rect x={20} y={20} width={560} height={740} rx={22} fill="#FFFDF4" stroke={K} strokeWidth={12} />
+          {Array.from({length: 13}, (_, i) => <line key={i} x1={40} x2={560} y1={150 + i * 46} y2={150 + i * 46} stroke="#9CC8F0" strokeWidth={3} />)}
+          <line x1={100} x2={100} y1={30} y2={750} stroke="#F08A9A" strokeWidth={4} />
+          <text x={320} y={115} textAnchor="middle" fontFamily="Baloo2" fontWeight={800} fontSize={58} fill={RED}>Cher Père Noël,</text>
+          {lines.slice(0, shown).map((l, i) => (
+            <g key={i}>
+              <text x={120} y={322 + i * 92} fontFamily="Baloo2" fontWeight={800} fontSize={46} fill={['#2A6BD6', '#1E9A5A', '#C2307A', '#E07A10'][i % 4]}>{l}</text>
+              {crossed.includes(i) ? <line x1={110} x2={560} y1={308 + i * 92} y2={300 + i * 92} stroke={K} strokeWidth={10} strokeLinecap="round" /> : null}
+            </g>
+          ))}
+          {ps ? <text x={120} y={700} fontFamily="Baloo2" fontWeight={800} fontSize={40} fill={RED}>P.S. : ET mon petit frère !</text> : null}
+          <g transform="translate(470 200) scale(0.9)"><path d="M 0 -40 L 11 -12 L 40 -12 L 17 6 L 26 36 L 0 18 L -26 36 L -17 6 L -40 -12 L -11 -12 Z" fill={YEL} stroke={K} strokeWidth={5} /></g>
+        </g>
+        <Face cx={300 + look * 5} cy={205} s={0.8} expr={expr} talk={talk} look={look} seed={151} gap={50} blush />
+      </svg>
+    </Perso>
+  );
+};

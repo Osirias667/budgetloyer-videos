@@ -15,6 +15,7 @@ import {A_DURATIONS as A26, B_DURATIONS as B26, CalendrierAventColoc, Guirlandes
 import {A_DURATIONS as A27, B_DURATIONS as B27, ChauffageMatch, ReveillonChezToi} from './episodes/2026-11-27';
 import {B2_DURATIONS, ReveillonChezToi2} from './episodes/2026-11-27-v2';
 import {A_DURATIONS as A28, B_DURATIONS as B28, InflationPodium, Paie72Heures} from './episodes/2026-11-28';
+import {A_DURATIONS as A29, B_DURATIONS as B29, AbonnementsConseil, LettrePereNoel} from './episodes/2026-11-29';
 import {Galerie} from './Galerie';
 
 type EpProps = {durations: number[]; audio?: string};
@@ -50,5 +51,7 @@ export const RemotionRoot: React.FC = () => (
     {ep('reveillon-chez-toi-v2', ReveillonChezToi2 as React.FC<EpProps>, B2_DURATIONS)}
     {ep('inflation-podium', InflationPodium as React.FC<EpProps>, A28)}
     {ep('paie-72-heures', Paie72Heures as React.FC<EpProps>, B28)}
+    {ep('abonnements-conseil', AbonnementsConseil as React.FC<EpProps>, A29)}
+    {ep('lettre-pere-noel', LettrePereNoel as React.FC<EpProps>, B29)}
   </>
 );

@@ -424,3 +424,32 @@ export const Jauge2: React.FC<{y: number; from: number; to: number; max: number;
     </div>
   );
 };
+
+// ---- 29 nov. 2026 : conseil d'élimination ---------------------------------------------------------------------
+/** Pupitre de candidat (jeu télé générique) : plaque en relief avec nom et prix ; `out` : tampon « RAYÉ » + grisé. */
+export const Pupitre: React.FC<{x: number; y: number; w?: number; name: string; price: string; col?: string; out?: number;
+  lit?: boolean; children?: React.ReactNode}> = ({x, y, w = 250, name, price, col = C.violet, out, lit = false, children}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const so = out === undefined ? 0 : spring({frame: f - out, fps, config: {damping: 9, stiffness: 240}});
+  const gone = out !== undefined && f >= out;
+  return (
+    <div style={{position: 'absolute', left: x - w / 2, top: y, width: w}}>
+      <div style={{position: 'relative', height: w * 0.78, filter: gone ? 'grayscale(1) brightness(0.55)' : undefined}}>{children}</div>
+      <div style={{position: 'relative', marginTop: -10, height: w * 0.42, borderRadius: 18,
+        background: gone ? '#3A3448' : `linear-gradient(180deg, ${col}, ${C.violetD})`, border: `6px solid ${K}`,
+        boxShadow: lit ? `0 0 34px ${C.yel}, 0 10px 0 rgba(0,0,0,0.4)` : '0 10px 0 rgba(0,0,0,0.4)', textAlign: 'center',
+        paddingTop: 4}}>
+        <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: w * 0.15, color: 'white', lineHeight: 1.05}}>{name}</div>
+        <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: w * 0.13, color: gone ? '#B8B0D0' : C.yel, lineHeight: 1.05}}>{price}</div>
+      </div>
+      {gone ? (
+        <div style={{position: 'absolute', left: -10, right: -10, top: w * 0.32, textAlign: 'center'}}>
+          <span style={{display: 'inline-block', fontFamily: DISPLAY, fontWeight: 800, fontSize: w * 0.2, color: C.red,
+            border: `${Math.max(4, w * 0.025)}px solid ${C.red}`, borderRadius: 16, background: 'rgba(255,255,255,0.92)',
+            padding: '0 14px', transform: `rotate(-12deg) scale(${2 - so})`, opacity: Math.min(1, so * 2)}}>RAYÉ</span>
+        </div>
+      ) : null}
+    </div>
+  );
+};
