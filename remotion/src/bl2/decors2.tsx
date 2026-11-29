@@ -453,3 +453,194 @@ export const Pupitre: React.FC<{x: number; y: number; w?: number; name: string; 
     </div>
   );
 };
+
+// ======== 30 nov. 2026 : plateau météo télé, carte de décembre, icônes météo, rue en tempête =====================
+
+export type MeteoKind = 'soleil' | 'nuage' | 'pluie' | 'orage' | 'brouillard' | 'cadeau' | 'alerte' | 'vide';
+
+/** Icône météo animée (dessin générique). `s` : taille en px. `alerte` : téléphone dans un cercle rouge qui clignote. */
+export const MeteoIcon: React.FC<{kind: MeteoKind; x: number; y: number; s?: number; seed?: number; pop?: number}> = (
+  {kind, x, y, s = 90, seed = 0, pop = 1},
+) => {
+  const f = useCurrentFrame();
+  if (kind === 'vide') return null;
+  const bob = Math.sin(f / 11 + seed) * s * 0.04;
+  const cloud = (cx: number, cy: number, w: number, col: string) => (
+    <g>
+      <ellipse cx={cx} cy={cy + w * 0.08} rx={w * 0.5} ry={w * 0.22} fill={col} stroke={K} strokeWidth={w * 0.05} />
+      <circle cx={cx - w * 0.18} cy={cy - w * 0.02} r={w * 0.2} fill={col} stroke={K} strokeWidth={w * 0.05} />
+      <circle cx={cx + w * 0.1} cy={cy - w * 0.1} r={w * 0.26} fill={col} stroke={K} strokeWidth={w * 0.05} />
+      <ellipse cx={cx} cy={cy + w * 0.08} rx={w * 0.46} ry={w * 0.18} fill={col} />
+    </g>
+  );
+  let body: React.ReactNode = null;
+  if (kind === 'soleil') {
+    body = <g transform={`rotate(${f * 1.2 + seed * 20} 50 50)`}>
+      {Array.from({length: 8}, (_, i) => <rect key={i} x={46} y={2} width={8} height={18} rx={4} fill={C.yel} stroke={K} strokeWidth={3}
+        transform={`rotate(${i * 45} 50 50)`} />)}
+      <circle cx={50} cy={50} r={25} fill={C.yel} stroke={K} strokeWidth={5} />
+      <circle cx={42} cy={42} r={7} fill="white" opacity={0.6} />
+    </g>;
+  } else if (kind === 'nuage') {
+    body = cloud(50, 55, 90, '#E8ECF8');
+  } else if (kind === 'pluie') {
+    body = <g>{cloud(50, 40, 86, '#9AA6C8')}
+      {[0, 1, 2].map((i) => {
+        const yy = 62 + ((f * 2.2 + i * 11 + seed * 7) % 30);
+        return <rect key={i} x={24 + i * 24} y={yy} width={14} height={10} rx={2} fill="white" stroke={K} strokeWidth={2.5} />;
+      })}
+    </g>;
+  } else if (kind === 'orage') {
+    const flash = (f + seed * 5) % 24 < 3;
+    body = <g>{cloud(50, 38, 90, flash ? '#C8C8E8' : '#5A5A8A')}
+      <path d="M 52 52 L 38 78 L 52 76 L 44 98 L 68 66 L 54 68 L 62 52 Z" fill={C.yel} stroke={K} strokeWidth={4} /></g>;
+  } else if (kind === 'brouillard') {
+    body = <g opacity={0.9}>{[0, 1, 2].map((i) => <rect key={i} x={10 + Math.sin(f / 9 + i + seed) * 8} y={30 + i * 18} width={80} height={11}
+      rx={6} fill="#D8DCEA" stroke={K} strokeWidth={3} />)}</g>;
+  } else if (kind === 'cadeau') {
+    body = <g transform={`rotate(${Math.sin(f / 7 + seed) * 8} 50 60)`}>
+      <rect x={18} y={40} width={64} height={50} rx={6} fill={C.red} stroke={K} strokeWidth={5} />
+      <rect x={12} y={30} width={76} height={16} rx={4} fill="#E0414E" stroke={K} strokeWidth={5} />
+      <rect x={45} y={30} width={10} height={60} fill={C.yel} />
+      <path d="M 50 30 Q 30 8 28 26 Q 34 32 50 30 Q 70 8 72 26 Q 66 32 50 30" fill={C.yel} stroke={K} strokeWidth={4} />
+    </g>;
+  } else if (kind === 'alerte') {
+    const on = Math.floor(f / 8) % 2 === 0;
+    body = <g>
+      <circle cx={50} cy={50} r={46} fill={on ? C.red : '#8A1020'} stroke={K} strokeWidth={5} />
+      <rect x={34} y={20} width={32} height={58} rx={7} fill="#1E1E2E" stroke="white" strokeWidth={4} />
+      <rect x={39} y={28} width={22} height={38} rx={3} fill={C.cyan} />
+      <text x={50} y={58} textAnchor="middle" fontFamily={DISPLAY} fontWeight={800} fontSize={30} fill={C.red}>!</text>
+    </g>;
+  }
+  return (
+    <svg width={s} height={s} viewBox="0 0 100 100" style={{position: 'absolute', left: x - s / 2, top: y - s / 2 + bob, overflow: 'visible',
+      transform: `scale(${pop})`}}>{body}</svg>
+  );
+};
+
+/** Carte de décembre 2026 en grille de calendrier (le 1er est un mardi), façon carte météo : chaque case a son
+ *  icône (`icons[jour]`), `at[jour]` : image d'apparition (pop) ; `hi` : jours surlignés ; `alert` : jour en alerte rouge. */
+export const CarteDec: React.FC<{y?: number; icons?: Record<number, MeteoKind>; at?: Record<number, number>; hi?: number[];
+  alert?: number; q?: number; dim?: boolean}> = ({y = 640, icons = {}, at = {}, hi = [], alert, q, dim}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const instant = useInstant();
+  const W = 860, cw = W / 7, ch = 96, x0 = (1080 - W) / 2 - 20;
+  const days = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+  return (
+    <div style={{position: 'absolute', left: x0 - 18, top: y - 70, width: W + 36, height: ch * 5 + 100, borderRadius: 34,
+      background: 'linear-gradient(180deg, #1E5FC8, #123A8A)', border: `8px solid ${K}`, opacity: dim ? 0.5 : 1,
+      boxShadow: '0 0 0 6px #6FB6FF55, 0 24px 40px rgba(0,0,0,0.5)'}}>
+      <svg width={W + 36} height={ch * 5 + 100} style={{position: 'absolute', inset: 0}}>
+        {days.map((d, i) => <text key={i} x={18 + cw * i + cw / 2} y={48} textAnchor="middle" fontFamily={DISPLAY} fontWeight={800}
+          fontSize={34} fill="#CFE4FF">{d}</text>)}
+        {Array.from({length: 31}, (_, k) => {
+          const day = k + 1, idx = day + 0; // 1er = mardi (colonne 1)
+          const col = idx % 7, row = Math.floor(idx / 7);
+          const cx = 18 + cw * col, cy = 66 + row * ch;
+          const isHi = hi.includes(day), isAl = alert === day;
+          return <g key={day}>
+            <rect x={cx + 4} y={cy + 4} width={cw - 8} height={ch - 8} rx={14}
+              fill={isAl ? (Math.floor(f / 8) % 2 ? '#B8101E' : '#E02A3A') : isHi ? '#3D8CFF' : '#2A6FD8'}
+              stroke={isAl ? C.yel : isHi ? C.yel : '#0E2E6A'} strokeWidth={isAl || isHi ? 6 : 3} />
+            <text x={cx + 16} y={cy + 34} fontFamily={DISPLAY} fontWeight={800} fontSize={26} fill="white" opacity={0.9}>{day}</text>
+            {q === day ? <text x={cx + cw / 2} y={cy + ch / 2 + 26} textAnchor="middle" fontFamily={DISPLAY} fontWeight={800} fontSize={64}
+              fill={C.yel} opacity={0.6 + 0.4 * Math.sin(f / 4)}>?</text> : null}
+          </g>;
+        })}
+      </svg>
+      {Object.entries(icons).map(([d, kind]) => {
+        const day = Number(d), col = day % 7, row = Math.floor(day / 7);
+        const a = at[day] ?? 0;
+        if (!instant && f < a) return null;
+        const p = instant ? 1 : spring({frame: f - a, fps, config: {damping: 9, stiffness: 220}});
+        return <MeteoIcon key={d} kind={kind} x={18 + cw * col + cw * 0.58} y={66 + row * ch + ch * 0.58} s={64} seed={day} pop={p} />;
+      })}
+    </div>
+  );
+};
+
+/** Plateau météo télé (générique) : fond bleu dégradé, bandeau « MÉTÉO » lumineux, écrans en arrière-plan, sol brillant. */
+export const MeteoFond: React.FC<{tint?: string}> = ({tint = '#0C2A6A'}) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <Layer d={0.12}>
+        <AbsoluteFill style={{background: `radial-gradient(1200px 1000px at 540px 600px, #2C6AD8 0%, ${tint} 50%, #06122E 100%)`}} />
+        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+          {Array.from({length: 6}, (_, i) => <rect key={i} x={-40 + i * 200} y={240 + (i % 2) * 40} width={170} height={300} rx={14}
+            fill="#0A1A44" stroke="#3A7AE8" strokeWidth={4} opacity={0.5} />)}
+          {Array.from({length: 30}, (_, i) => <circle key={i} cx={rand(i + 3) * 1080} cy={200 + rand(i + 8) * 500}
+            r={2 + rand(i) * 3} fill="white" opacity={0.2 + 0.3 * Math.abs(Math.sin(f / 13 + i))} />)}
+        </svg>
+      </Layer>
+      <Layer d={0.6}>
+        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+          <path d="M -300 1240 L 1380 1240 L 1600 1920 L -520 1920 Z" fill="#0A1A44" />
+          <ellipse cx={540} cy={1300} rx={640} ry={120} fill="#3A8CFF" opacity={0.22} />
+          <path d="M -300 1240 L 1380 1240" stroke="#6FB6FF" strokeWidth={8} opacity={0.7} />
+        </svg>
+      </Layer>
+    </>
+  );
+};
+
+/** Rue de nuit en 3 couches (immeubles, réverbères, trottoir) pour les duplex « envoyé spécial ».
+ *  `storm` : ciel d'orage avec éclairs. */
+export const RueFond: React.FC<{storm?: boolean; tint?: string}> = ({storm = false, tint = '#141A3A'}) => {
+  const f = useCurrentFrame();
+  const flash = storm && (f % 46 < 3 || f % 46 === 6);
+  return (
+    <>
+      <Layer d={0.15}>
+        <AbsoluteFill style={{background: flash ? '#C8D0FF' : `linear-gradient(180deg, ${tint} 0%, #2A2A5A 60%, #3A2A4A 100%)`}} />
+        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+          {Array.from({length: 8}, (_, i) => {
+            const h = 380 + rand(i + 61) * 420, w = 150;
+            return <g key={i}>
+              <rect x={-30 + i * 145} y={1190 - h} width={w} height={h} fill={i % 2 ? '#1E2450' : '#262C5E'} stroke={K} strokeWidth={6} />
+              {Array.from({length: Math.floor(h / 70)}, (__, j) => [0, 1].map((c) => <rect key={`${j}-${c}`} x={-6 + i * 145 + c * 64}
+                y={1220 - h + j * 70} width={36} height={40} rx={4} fill={C.yel}
+                opacity={rand(i * 13 + j * 3 + c) > 0.5 ? 0.55 : 0.08} />))}
+            </g>;
+          })}
+        </svg>
+      </Layer>
+      <Layer d={0.5}>
+        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+          {[160, 920].map((x, i) => <g key={i}>
+            <circle cx={x} cy={760} r={120} fill="#FFC870" opacity={0.14} />
+            <line x1={x} y1={760} x2={x} y2={1240} stroke={K} strokeWidth={14} />
+            <rect x={x - 26} y={730} width={52} height={50} rx={10} fill="#FFE2A0" stroke={K} strokeWidth={6} />
+          </g>)}
+        </svg>
+      </Layer>
+      <Layer d={0.6}>
+        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+          <path d="M -200 1220 L 1280 1220 L 1500 1920 L -420 1920 Z" fill="#3A3A4E" />
+          <path d="M -200 1220 L 1280 1220" stroke="#5A5A70" strokeWidth={14} />
+          {Array.from({length: 7}, (_, i) => <ellipse key={i} cx={100 + i * 150} cy={1420 + (i % 2) * 120} rx={60} ry={10} fill="#8AA0FF" opacity={0.18} />)}
+        </svg>
+      </Layer>
+    </>
+  );
+};
+
+/** Pluie d'objets qui tombent en biais (factures, cadeaux…) sur tout l'écran. `items` : étiquettes affichées. */
+export const Pluie: React.FC<{items: string[]; n?: number; speed?: number; wind?: number; col?: string}> = (
+  {items, n = 18, speed = 9, wind = 2, col = 'white'},
+) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {Array.from({length: n}, (_, i) => {
+        const y = ((rand(i + 2) * 2200 + f * (speed + rand(i) * 5)) % 2200) - 200;
+        const x = rand(i + 7) * 1080 + y * 0.12 * wind - 120;
+        return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `rotate(${-20 + rand(i + 5) * 40 + Math.sin(f / 6 + i) * 10}deg)`,
+          background: col, border: `4px solid ${K}`, borderRadius: 8, padding: '4px 12px', fontFamily: 'Inter', fontWeight: 900,
+          fontSize: 26, color: '#1E1E2E', boxShadow: '0 6px 0 rgba(0,0,0,0.3)'}}>{items[i % items.length]}</div>;
+      })}
+    </>
+  );
+};

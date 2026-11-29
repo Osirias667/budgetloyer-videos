@@ -66,3 +66,5 @@ Le moteur est `musique.py` (classe `Track`). La règle audio douce du PLAYBOOK s
 | 2026-11-28 | Paie, les 72 premières heures | pop_piano | F | 100 | 1064 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-11-29 | Abonnements, le conseil du 1er décembre | swing + roi_montagne | Eb | 139 | 1679 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-11-29 | Lettre au Père Noël de ton neveu | lofi + frere_jacques | Bb | 85 | 2880 | v3.1 (sf2 + voix) | à mesurer |
+| 2026-11-30 | La météo de ton compte · décembre | bossa | F | 112 | 3011 | v3.1 (sf2 + voix) | à mesurer |
+| 2026-11-30 | Survie · Noël chez la belle-famille é1 | house_light + vive_le_vent | G | 120 | 3012 | v3.1 (sf2 + voix) | à mesurer |
