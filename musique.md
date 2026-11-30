@@ -68,3 +68,5 @@ Le moteur est `musique.py` (classe `Track`). La règle audio douce du PLAYBOOK s
 | 2026-11-29 | Lettre au Père Noël de ton neveu | lofi + frere_jacques | Bb | 85 | 2880 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-11-30 | La météo de ton compte · décembre | bossa | F | 112 | 3011 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-11-30 | Survie · Noël chez la belle-famille é1 | house_light + vive_le_vent | G | 120 | 3012 | v3.1 (sf2 + voix) | à mesurer |
+| 2026-12-01 | Survie · Noël chez la belle-famille é2 | pizzicato | A | 106 | 5988 | v3.1 (sf2 + voix) | à mesurer |
+| 2026-12-01 | Les fantômes de Noël · Noël en 4 fois | suspense + marche_turque | D | 98 | 6861 | v3.1 (sf2 + voix) | à mesurer |

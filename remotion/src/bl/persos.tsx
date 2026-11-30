@@ -953,8 +953,9 @@ export const Nuage: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: n
 };
 
 /** Fantôme (l'essai gratuit oublié) : drap translucide qui ondule, étiquette « ESSAI GRATUIT ». */
-export const Fantome: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number; alpha?: number}> = (
-  {expr = 'happy', talk, look = 0, alpha = 0.92, ...p},
+export const Fantome: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number; alpha?: number; tag?: string; tagCol?: string;
+  body?: string}> = (
+  {expr = 'happy', talk, look = 0, alpha = 0.92, tag = 'ESSAI GRATUIT', tagCol = YEL, body = '#F1EEFF', ...p},
 ) => {
   const f = useCurrentFrame();
   const w = Math.sin(f / 5) * 18;
@@ -962,10 +963,10 @@ export const Fantome: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?:
     <Perso {...p} ratio={1.1} seed={149} bob={2}>
       <svg viewBox="0 0 560 616" width="100%" height="100%" style={{overflow: 'visible', opacity: alpha}}>
         <path d={`M 90 560 L 90 260 Q 90 60 280 60 Q 470 60 470 260 L 470 560 Q ${430 + w} 520 400 570 Q ${360 - w} 610 330 560 Q ${300 + w} 520 260 570 Q ${220 - w} 610 190 560 Q ${150 + w} 520 90 560 Z`}
-          fill="#F1EEFF" stroke={K} strokeWidth={12} strokeLinejoin="round" />
+          fill={body} stroke={K} strokeWidth={12} strokeLinejoin="round" />
         <path d="M 130 250 Q 140 120 260 100" fill="none" stroke="white" strokeWidth={20} strokeLinecap="round" opacity={0.8} />
-        <rect x={150} y={420} width={260} height={64} rx={14} fill={YEL} stroke={K} strokeWidth={7} transform="rotate(-5 280 452)" />
-        <text x={280} y={466} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill={K} transform="rotate(-5 280 452)">ESSAI GRATUIT</text>
+        {tag ? <rect x={150} y={420} width={260} height={64} rx={14} fill={tagCol} stroke={K} strokeWidth={7} transform="rotate(-5 280 452)" /> : null}
+        {tag ? <text x={280} y={466} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={tag.length > 13 ? 28 : tag.length > 9 ? 34 : 40} fill={K} transform="rotate(-5 280 452)">{tag}</text> : null}
         <Face cx={280 + look * 5} cy={260} s={1.05} expr={expr} talk={talk} look={look} seed={149} gap={56} />
       </svg>
     </Perso>

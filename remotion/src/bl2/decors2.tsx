@@ -644,3 +644,49 @@ export const Pluie: React.FC<{items: string[]; n?: number; speed?: number; wind?
     </>
   );
 };
+
+/** Échéancier « en 4 fois » (1er déc. 2026, « Les fantômes de Noël ») : une colonne par mois, une pastille par
+ *  échéance (couleur de l'achat), total du mois en bas. `rows[i].at` : image où l'achat apparaît ; `hide` : mois
+ *  affichés « ? » (pari) ; `hi` : mois mis en avant. */
+export type Echeance = {label: string; col: string; amt: number; from: number; n?: number; at?: number};
+export const Echeances: React.FC<{months: string[]; rows: Echeance[]; y?: number; hide?: number[]; hi?: number; w?: number}> = (
+  {months, rows, y = 430, hide = [], hi = -1, w = 900},
+) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const instant = useInstant();
+  const cw = w / months.length;
+  const shown = rows.filter((r) => instant || f >= (r.at ?? 0));
+  const cell = 64;
+  const H = 70 + rows.length * (cell + 10) + 80;
+  return (
+    <div style={{position: 'absolute', left: (1080 - w) / 2 - 30, top: y, width: w, height: H, borderRadius: 28,
+      background: 'rgba(10,14,44,0.92)', border: `5px solid ${C.violet}`, boxShadow: `0 0 26px ${C.violet}66`}}>
+      {months.map((m, mi) => {
+        const total = shown.reduce((a, r) => a + (mi >= r.from && mi < r.from + (r.n ?? 4) ? r.amt : 0), 0);
+        const q = hide.includes(mi);
+        return (
+          <div key={m} style={{position: 'absolute', left: mi * cw, top: 0, width: cw, height: H,
+            background: mi === hi ? 'rgba(255,214,10,0.14)' : 'transparent', borderRadius: 24}}>
+            <div style={{textAlign: 'center', marginTop: 12, fontFamily: DISPLAY, fontWeight: 800, fontSize: 40,
+              color: mi === hi ? C.yel : 'white'}}>{m}</div>
+            {rows.map((r, ri) => {
+              const on = mi >= r.from && mi < r.from + (r.n ?? 4) && shown.includes(r);
+              if (!on) return null;
+              const s = instant ? 1 : spring({frame: f - (r.at ?? 0) - (mi - r.from) * 4, fps, config: {damping: 10, stiffness: 200}});
+              return (
+                <div key={ri} style={{position: 'absolute', left: 10, width: cw - 20, top: 70 + ri * (cell + 10), height: cell,
+                  borderRadius: 16, background: q ? '#3A4060' : r.col, border: `4px solid ${K}`, transform: `scale(${s})`,
+                  fontFamily: 'Inter', fontWeight: 900, fontSize: 32, color: K, textAlign: 'center', lineHeight: `${cell - 8}px`}}>
+                  {q ? '?' : `${r.amt} €`}
+                </div>
+              );
+            })}
+            <div style={{position: 'absolute', bottom: 14, left: 0, right: 0, textAlign: 'center', fontFamily: 'Inter', fontWeight: 900,
+              fontSize: 38, color: q ? C.yel : total ? 'white' : 'rgba(255,255,255,0.3)'}}>{q ? '? €' : `${total} €`}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
