@@ -9,6 +9,12 @@ import {
 export const Instant = React.createContext(false);
 export const useInstant = () => React.useContext(Instant);
 
+/** Synchronisation labiale (1er déc. 2026) : ouverture de bouche 0-1 à l'image courante, tirée de l'enveloppe réelle
+ *  de la voix off (`voix.enveloppe`). Fournie au niveau de la composition : `<Mouth.Provider value={mouth[frame]}>`.
+ *  `null` (par défaut) : bouche animée comme avant (ouverture régulière). Seul le personnage qui a `talk` l'utilise. */
+export const Mouth = React.createContext<number | null>(null);
+export const useMouth = () => React.useContext(Mouth);
+
 /** Charge Inter avant le rendu de la première image. */
 export const useFonts = () => {
   const [handle] = useState(() => delayRender('polices'));

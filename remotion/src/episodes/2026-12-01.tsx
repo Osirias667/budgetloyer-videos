@@ -4,7 +4,7 @@
 // Découpage, voix, musique : episodes/2026-12-01.py (A, A_PROPS, music_a ; B, B_PROPS, music_b).
 import React from 'react';
 import {AbsoluteFill, Audio, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Instant} from '../bl/anim';
+import {Instant, Mouth} from '../bl/anim';
 import {Collegue, Decouvert, Fantome, Manette, P1, Sam, Sapin} from '../bl/persos';
 import {Option, Roll} from '../bl/ui';
 import {Big, C, Cam, Chip, EndCard, Flash, Grade, Headline, Hero, Layer, Line, Note2, Scenes2, Subs, useFonts2} from '../bl2/studio';
@@ -301,13 +301,17 @@ const AFin: React.FC<{len: number}> = ({len}) => {
 
 export const A_DURATIONS = [8.55, 8.42, 8.9, 6.65, 6.61, 8.63, 5.0];
 
-export const SurvieBelleFamille2: React.FC<{durations: number[]; audio?: string; lines?: Line[]}> = ({durations, audio, lines = []}) => {
+export const SurvieBelleFamille2: React.FC<{durations: number[]; audio?: string; lines?: Line[]; mouth?: number[]}> = (
+  {durations, audio, lines = [], mouth},
+) => {
   useFonts2();
+  const fr = useCurrentFrame();
   const starts: number[] = [];
   durations.reduce((a, d) => { starts.push(a); return a + Math.round(d * FPS); }, 0);
   const last = Math.round(durations[6] * FPS);
   return (
     <LinesCtx.Provider value={{lines, starts}}>
+      <Mouth.Provider value={mouth ? (mouth[fr] ?? 0) : null}>
       <AbsoluteFill style={{background: '#12061A'}}>
         <Scenes2 durations={durations} trans={['cut', 'whip', 'whip', 'zoom', 'iris', 'whip', 'zoom']} scenes={[
           <AHook />, <AFinA />, <AFinB />, <AImprevu />, <ACompare />, <AVraie />, <AFin len={last} />,
@@ -318,6 +322,7 @@ export const SurvieBelleFamille2: React.FC<{durations: number[]; audio?: string;
         <Grade />
         {audio ? <Audio src={staticFile(audio)} /> : null}
       </AbsoluteFill>
+      </Mouth.Provider>
     </LinesCtx.Provider>
   );
 };
@@ -587,13 +592,17 @@ const BFin: React.FC<{len: number}> = ({len}) => {
 
 export const B_DURATIONS = [8.57, 6.15, 5.73, 3.56, 13.7, 3.94, 8.27, 10.13, 5.07];
 
-export const FantomesNoel: React.FC<{durations: number[]; audio?: string; lines?: Line[]}> = ({durations, audio, lines = []}) => {
+export const FantomesNoel: React.FC<{durations: number[]; audio?: string; lines?: Line[]; mouth?: number[]}> = (
+  {durations, audio, lines = [], mouth},
+) => {
   useFonts2();
+  const fr = useCurrentFrame();
   const starts: number[] = [];
   durations.reduce((a, d) => { starts.push(a); return a + Math.round(d * FPS); }, 0);
   const last = Math.round(durations[8] * FPS);
   return (
     <LinesCtx.Provider value={{lines, starts}}>
+      <Mouth.Provider value={mouth ? (mouth[fr] ?? 0) : null}>
       <AbsoluteFill style={{background: '#0A0820'}}>
         <Scenes2 durations={durations} trans={['cut', 'whip', 'whip', 'zoom', 'iris', 'whip', 'zoom', 'iris', 'zoom']} scenes={[
           <BHook />, <BCadeaux />, <BConsole />, <BNoel />, <BJanvier />, <BFevrier />, <BPari />, <BReveal />, <BFin len={last} />,
@@ -604,6 +613,7 @@ export const FantomesNoel: React.FC<{durations: number[]; audio?: string; lines?
         <Grade warm="#B8A0FF" leak="#7A5AFF" />
         {audio ? <Audio src={staticFile(audio)} /> : null}
       </AbsoluteFill>
+      </Mouth.Provider>
     </LinesCtx.Provider>
   );
 };

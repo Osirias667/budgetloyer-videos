@@ -120,6 +120,10 @@ A, A_LINES, A_WAVS = build(A_SCRIPT, fin_min=5.0) if __name__ != "__main__" else
 A_PROPS = {"lines": A_LINES}
 B, B_LINES, B_WAVS = build(B_SCRIPT, fin_min=5.0) if __name__ != "__main__" else ([], [], [])
 B_PROPS = {"lines": B_LINES}
+# Démo « animation plus riche » (1er déc., après publication) : même vidéo B avec synchronisation labiale et mains.
+if __name__ != "__main__":
+    from voix import enveloppe
+    BS, BS_PROPS = B, {"lines": B_LINES, "mouth": enveloppe(B_WAVS, sum(d for _, d in B))}
 
 
 def music_a(total, path, music=True):

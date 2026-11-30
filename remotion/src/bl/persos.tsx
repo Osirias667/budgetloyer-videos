@@ -2,7 +2,7 @@
 // P1 (héros récurrent), Monsieur Découvert, la Manette, Ton compte. Tous génériques : aucun personnage protégé.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {useSpring} from './anim';
+import {useMouth, useSpring} from './anim';
 import {CYAN, GREEN, RED, YEL, rand} from './theme';
 
 export type Expr = 'happy' | 'neutral' | 'worry' | 'sad' | 'angry' | 'shock' | 'cool';
@@ -28,11 +28,16 @@ export const Face: React.FC<{cx: number; cy: number; s?: number; expr?: Expr; ta
   };
   // bouche
   const my = cy + 52 * s;
-  const open = talk ? 0.35 + 0.65 * Math.abs(Math.sin(f * 0.75 + seed)) : 0;
+  const env = useMouth();
+  const synced = talk && env !== null;
+  const open = talk ? (synced ? env as number : 0.35 + 0.65 * Math.abs(Math.sin(f * 0.75 + seed))) : 0;
   let mouth: React.ReactNode;
-  if (talk || expr === 'shock') {
-    const h = expr === 'shock' && !talk ? 26 * s : (8 + 26 * open) * s;
-    const w = expr === 'shock' && !talk ? 20 * s : (26 + 6 * open) * s;
+  if (synced && open < 0.06 && expr !== 'shock') {
+    // entre deux mots : bouche fermée (synchronisation labiale)
+    mouth = <path d={`M ${cx - 22 * s} ${my} Q ${cx} ${my + 8 * s} ${cx + 22 * s} ${my}`} fill="none" stroke={K} strokeWidth={7 * s} strokeLinecap="round" />;
+  } else if (talk || expr === 'shock') {
+    const h = expr === 'shock' && !talk ? 26 * s : (synced ? 5 + 34 * open : 8 + 26 * open) * s;
+    const w = expr === 'shock' && !talk ? 20 * s : (synced ? 30 - 8 * open + 6 * Math.sin(f * 0.9 + seed) * open : 26 + 6 * open) * s;
     mouth = (
       <g>
         <ellipse cx={cx} cy={my} rx={w} ry={h} fill="#7A1E2E" stroke={K} strokeWidth={5 * s} />
@@ -104,23 +109,53 @@ export const Face: React.FC<{cx: number; cy: number; s?: number; expr?: Expr; ta
 };
 
 // ---- enveloppe commune : position, entrée à ressort, respiration, tremblement, ombre ----------------------------
-export type PersoProps = {x: number; y: number; w: number; delay?: number; shake?: number; flip?: boolean; bob?: number};
+export type PersoProps = {x: number; y: number; w: number; delay?: number; shake?: number; flip?: boolean; bob?: number;
+  enter?: 'left' | 'right'};
 
-export const Perso: React.FC<PersoProps & {ratio: number; children: React.ReactNode; seed?: number}> = (
-  {x, y, w, delay = 0, shake = 0, flip = false, bob = 1, ratio, seed = 1, children},
+/** Mains qui accompagnent la parole (1er déc. 2026) : elles montent et bougent avec l'enveloppe de la voix,
+ *  en alternance gauche / droite ; visibles seulement quand le personnage parle (`talking`) et que la voix est synchronisée. */
+const Mains: React.FC<{col: string; w: number; env: number; seed: number}> = ({col, w, env, seed}) => {
+  const f = useCurrentFrame();
+  const r = w * 0.075;
+  return (
+    <>
+      {[-1, 1].map((sd) => {
+        const alt = 0.5 + 0.5 * Math.sin(f / 9 + seed + (sd > 0 ? Math.PI : 0));
+        const up = Math.min(1, env * 1.6) * (0.35 + 0.65 * alt);
+        return (
+          <div key={sd} style={{position: 'absolute', left: `${50 + sd * 34}%`, bottom: `${4 + up * 26}%`, width: r * 2, height: r * 2.2,
+            marginLeft: -r, borderRadius: '45% 45% 40% 40%', background: col, border: `${Math.max(4, w * 0.012)}px solid ${K}`,
+            transform: `rotate(${sd * (12 + up * 30) + Math.sin(f / 4 + sd) * 6}deg)`, boxShadow: 'inset -6px -8px 0 rgba(0,0,0,0.12)'}} />
+        );
+      })}
+    </>
+  );
+};
+
+export const Perso: React.FC<PersoProps & {ratio: number; children: React.ReactNode; seed?: number; talking?: boolean; hand?: string}> = (
+  {x, y, w, delay = 0, shake = 0, flip = false, bob = 1, enter, ratio, seed = 1, talking = false, hand, children},
 ) => {
   const f = useCurrentFrame();
   const s = useSpring(delay, {damping: 9, stiffness: 140});
+  const env = useMouth();
+  const live = talking && env !== null;
+  const e = live ? (env as number) : 0;
   const breath = Math.sin(f / 7 + seed);
-  const sq = 1 + 0.025 * breath * bob;
+  const sq = 1 + 0.025 * breath * bob + 0.03 * e;
   const sx = shake ? Math.sin(f * 2.3) * shake : 0;
   const h = w * ratio;
+  // entrée en marchant depuis le bord (pas sautillés) au lieu de monter du bas
+  const walk = enter ? (1 - s) : 0;
+  const ex = enter ? (enter === 'left' ? -1 : 1) * walk * 700 : 0;
+  const hop = enter ? -Math.abs(Math.sin(f / 3)) * 26 * Math.min(1, walk * 3) : 0;
+  const lean = live ? Math.sin(f / 6 + seed) * 2.5 * e : 0;
   return (
-    <div style={{position: 'absolute', left: x - w / 2 + sx, top: y + breath * 6 * bob + (1 - s) * 420, width: w, height: h,
-      transform: `scale(${(flip ? -1 : 1) * (2 - sq)}, ${sq})`, transformOrigin: 'bottom center'}}>
+    <div style={{position: 'absolute', left: x - w / 2 + sx + ex, top: y + breath * 6 * bob + (enter ? hop : (1 - s) * 420) - e * 10,
+      width: w, height: h, transform: `rotate(${lean}deg) scale(${(flip ? -1 : 1) * (2 - sq)}, ${sq})`, transformOrigin: 'bottom center'}}>
       <div style={{position: 'absolute', left: '15%', right: '15%', bottom: -24, height: 36, borderRadius: '50%',
         background: 'rgba(0,0,0,0.4)', filter: 'blur(10px)'}} />
       {children}
+      {live && hand ? <Mains col={hand} w={w} env={e} seed={seed} /> : null}
     </div>
   );
 };
@@ -134,7 +169,7 @@ export const P1: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: numb
   const tilt = Math.sin(f / 11) * 2 + (talk ? Math.sin(f / 3) * 1.5 : 0);
   const arm = wave ? Math.sin(f / 3) * 14 : 0;
   return (
-    <Perso {...p} ratio={820 / 760} seed={7}>
+    <Perso {...p} ratio={820 / 760} seed={7} talking={talk} hand={wave ? undefined : '#FFD9B5'}>
       <svg viewBox="0 0 760 820" width="100%" height="100%" style={{overflow: 'visible'}}>
         <defs>
           <linearGradient id="p1hood" x1="0" y1="0" x2="0" y2="1">
@@ -182,7 +217,7 @@ export const Decouvert: React.FC<PersoProps & {expr?: Expr; talk?: boolean; labe
   const f = useCurrentFrame();
   const wob = Math.sin(f / 4) * 4;
   return (
-    <Perso {...p} ratio={300 / 320} seed={13} bob={1.6}>
+    <Perso {...p} ratio={300 / 320} seed={13} bob={1.6} talking={talk} hand="#E04A5A">
       <svg viewBox="0 0 320 300" width="100%" height="100%" style={{overflow: 'visible'}}>
         <defs>
           <radialGradient id="dec" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stopColor="#FF6B6B" /><stop offset="1" stopColor="#C42A3A" /></radialGradient>
@@ -275,7 +310,7 @@ export const Sam: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: num
   const f = useCurrentFrame();
   const tilt = Math.sin(f / 13 + 1) * 2 + (talk ? Math.sin(f / 3) * 1.5 : 0);
   return (
-    <Perso {...p} ratio={820 / 760} seed={31}>
+    <Perso {...p} ratio={820 / 760} seed={31} talking={talk} hand="#C68B5E">
       <svg viewBox="0 0 760 820" width="100%" height="100%" style={{overflow: 'visible'}}>
         <defs>
           <linearGradient id="samjk" x1="0" y1="0" x2="0" y2="1">
@@ -391,7 +426,7 @@ export const Collegue: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?
   const tilt = Math.sin(f / 12 + seed) * 2 + (talk ? Math.sin(f / 3) * 1.5 : 0);
   const id = `col${seed}`;
   return (
-    <Perso {...p} ratio={820 / 760} seed={seed}>
+    <Perso {...p} ratio={820 / 760} seed={seed} talking={talk} hand={skin[0]}>
       <svg viewBox="0 0 760 820" width="100%" height="100%" style={{overflow: 'visible'}}>
         <defs>
           <radialGradient id={`${id}skin`} cx="0.45" cy="0.4" r="0.7">
@@ -960,7 +995,7 @@ export const Fantome: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?:
   const f = useCurrentFrame();
   const w = Math.sin(f / 5) * 18;
   return (
-    <Perso {...p} ratio={1.1} seed={149} bob={2}>
+    <Perso {...p} ratio={1.1} seed={149} bob={2} talking={talk} hand={body}>
       <svg viewBox="0 0 560 616" width="100%" height="100%" style={{overflow: 'visible', opacity: alpha}}>
         <path d={`M 90 560 L 90 260 Q 90 60 280 60 Q 470 60 470 260 L 470 560 Q ${430 + w} 520 400 570 Q ${360 - w} 610 330 560 Q ${300 + w} 520 260 570 Q ${220 - w} 610 190 560 Q ${150 + w} 520 90 560 Z`}
           fill={body} stroke={K} strokeWidth={12} strokeLinejoin="round" />

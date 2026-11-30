@@ -43,3 +43,16 @@ Le rendu utilise le Chromium déjà présent (`/opt/pw-browsers/...`) : rien à 
 - Planche de contrôle : composition `galerie`.
 
 Règles inchangées : zone utile y=150 à 1500, rien près du bord droit, aucun personnage protégé ni logo tiers.
+
+## Animation plus riche (1er déc. 2026, test demandé par le propriétaire)
+
+- **Synchronisation labiale** : `voix.enveloppe(WAVS, total)` calcule l'ouverture de bouche image par image à partir des
+  vraies répliques. La passer en props (`X_PROPS = {"lines": ..., "mouth": enveloppe(X_WAVS, total)}`) et, dans la
+  composition, envelopper le tout dans `<Mouth.Provider value={mouth ? (mouth[frame] ?? 0) : null}>` (`Mouth` vient de
+  `bl/anim`). Tout personnage qui a `talk` suit alors la voix : bouche fermée entre les mots, ouverture selon le volume.
+- **Mains qui parlent** : P1, Sam, `Collegue` (et ses déclinaisons), Monsieur Découvert et `Fantome` lèvent les mains au
+  rythme de la voix quand ils parlent (automatique avec la synchronisation labiale), avec un léger balancement du corps.
+- **Entrée en marchant** : `enter="left"` ou `"right"` sur n'importe quel personnage (avec `delay`) : il arrive du bord en
+  sautillant au lieu de monter du bas.
+- Sans `mouth`, rien ne change : les anciennes vidéos se rendent à l'identique.
+- Démo : `BS` / `BS_PROPS` dans `episodes/2026-12-01.py` (vidéo des fantômes avec synchronisation labiale).

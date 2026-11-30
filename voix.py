@@ -164,6 +164,36 @@ def dire(perso, texte, out_dir=CACHE):
     return dst, duree(dst)
 
 
+def enveloppe(wavs, total, fps=30):
+    """Ouverture de bouche image par image (0-1) pour la synchronisation labiale Remotion (1er déc. 2026).
+    `wavs` : liste (chemin_wav, début_s) des répliques posées ; `total` : durée de la vidéo en s.
+    RMS par image, normalisé réplique par réplique, porte de bruit et lissage léger (attaque rapide, relâche douce)."""
+    import numpy as np
+    import soundfile as sf
+    n = int(round(total * fps)) + 1
+    env = np.zeros(n)
+    for path, at in wavs:
+        x, sr = sf.read(path, dtype="float32")
+        if x.ndim > 1:
+            x = x.mean(axis=1)
+        hop = sr / fps
+        k = int(len(x) / hop)
+        rms = np.array([np.sqrt(np.mean(x[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12) for i in range(k)])
+        if not len(rms):
+            continue
+        ref = np.percentile(rms, 95) or 1.0
+        v = np.clip((rms / ref - 0.12) / 0.88, 0, 1) ** 0.8
+        i0 = int(round(at * fps))
+        for i, val in enumerate(v):
+            if 0 <= i0 + i < n:
+                env[i0 + i] = max(env[i0 + i], val)
+    out = np.zeros(n)
+    for i in range(n):
+        prev = out[i - 1] if i else 0.0
+        out[i] = env[i] if env[i] > prev else prev * 0.55 + env[i] * 0.45
+    return [round(float(v), 2) for v in out]
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["install"]:
         install()
