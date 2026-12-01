@@ -690,3 +690,71 @@ export const Echeances: React.FC<{months: string[]; rows: Echeance[]; y?: number
     </div>
   );
 };
+
+// ---- « Même lieu, années d'écart » (2 déc. 2026) ----------------------------------------------------------------
+/** Filtre d'époque : plus l'année est ancienne, plus l'image est sépia, douce et granuleuse (2006 → 2026). */
+export const Epoque: React.FC<{year: number; children: React.ReactNode}> = ({year, children}) => {
+  const f = useCurrentFrame();
+  const k = Math.max(0, Math.min(1, (2026 - year) / 20));
+  return (
+    <AbsoluteFill style={{filter: `sepia(${0.75 * k}) saturate(${1 - 0.35 * k}) contrast(${1 - 0.08 * k}) brightness(${1 + 0.04 * k})`}}>
+      {children}
+      {k > 0 ? (
+        <AbsoluteFill style={{pointerEvents: 'none', opacity: 0.18 * k,
+          background: `repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) ${4 + (f % 3)}px)`}} />
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/** Grande pastille d'année façon frise : « NOËL 2006 » + sous-titre (« tu as 8 ans »). Apparaît avec un ressort. */
+export const Annee: React.FC<{year: number; sub?: string; y?: number; col?: string; delay?: number}> = (
+  {year, sub, y = 230, col = C.yel, delay = 0},
+) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const inst = useInstant();
+  const s = inst ? 1 : spring({frame: f - delay, fps, config: {damping: 10, stiffness: 180}});
+  return (
+    <div style={{position: 'absolute', top: y, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center',
+      transform: `scale(${0.6 + 0.4 * s})`, opacity: s}}>
+      <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 150, lineHeight: 1, color: col, letterSpacing: 4,
+        textShadow: `0 8px 0 ${K}, 0 0 30px ${col}88`}}>{year}</div>
+      {sub ? <div style={{marginTop: 10, fontFamily: 'Inter', fontWeight: 900, fontSize: 44, color: 'white', background: 'rgba(10,14,44,0.85)',
+        padding: '6px 26px', borderRadius: 18, border: `4px solid ${col}`}}>{sub}</div> : null}
+    </div>
+  );
+};
+
+/** Billet stylisé « 20 € » (dessin générique, pas une reproduction de billet réel). */
+export const Billet: React.FC<{x: number; y: number; w?: number; rot?: number; val?: string}> = ({x, y, w = 260, rot = -8, val = '20 €'}) => (
+  <svg width={w} height={w * 0.52} viewBox="0 0 260 136" style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, overflow: 'visible'}}>
+    <rect x={4} y={4} width={252} height={128} rx={14} fill="#7AD0A0" stroke={K} strokeWidth={7} />
+    <rect x={18} y={18} width={224} height={100} rx={8} fill="none" stroke="#2F8A5A" strokeWidth={4} strokeDasharray="8 6" />
+    <circle cx={70} cy={68} r={30} fill="#BDEBD0" stroke="#2F8A5A" strokeWidth={4} />
+    <text x={180} y={88} textAnchor="middle" fontFamily={DISPLAY} fontWeight={800} fontSize={60} fill={K}>{val}</text>
+  </svg>
+);
+
+/** Carte de vœux qui s'ouvre (`open` 0-1) ; le billet glisse hors de la carte quand `bill` passe de 0 à 1. */
+export const CarteVoeux: React.FC<{x: number; y: number; w?: number; open?: number; bill?: number; txt?: string; col?: string}> = (
+  {x, y, w = 380, open = 1, bill = 0, txt = 'Joyeux Noël !', col = C.red},
+) => {
+  const h = w * 0.72;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, perspective: 900}}>
+      {bill > 0 ? <Billet x={w * 0.18} y={-h * 0.42 * bill + h * 0.1} w={w * 0.62} rot={-10 + 6 * bill} /> : null}
+      <div style={{position: 'absolute', inset: 0, borderRadius: 14, background: '#FFFDF4', border: `7px solid ${K}`,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: DISPLAY, fontWeight: 800, fontSize: w * 0.11, color: col}}>
+        {txt}
+      </div>
+      <div style={{position: 'absolute', inset: 0, borderRadius: 14, background: col, border: `7px solid ${K}`, transformOrigin: 'left center',
+        transform: `rotateY(${-150 * open}deg)`, backfaceVisibility: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <svg width={w * 0.4} height={w * 0.4} viewBox="0 0 100 100">
+          <path d="M 50 8 L 80 60 L 62 60 L 86 92 L 14 92 L 38 60 L 20 60 Z" fill="#2F8A3A" stroke={K} strokeWidth={5} />
+          <path d="M 50 0 L 54 10 L 64 10 L 56 16 L 59 26 L 50 20 L 41 26 L 44 16 L 36 10 L 46 10 Z" fill={C.yel} stroke={K} strokeWidth={3} />
+        </svg>
+      </div>
+    </div>
+  );
+};

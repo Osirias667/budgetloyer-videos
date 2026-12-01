@@ -1034,3 +1034,51 @@ export const Lettre: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: 
     </Perso>
   );
 };
+
+// ---- Robot assistant (2 déc. 2026) -----------------------------------------------------------------------------
+/** Assistant IA générique (aucune marque) : petit robot rond qui flotte, antenne qui clignote, écran-visage,
+ *  bras courts. `think` : points de chargement au-dessus de l'antenne. Mains automatiques quand il parle (voix synchronisée). */
+export const Robot: React.FC<PersoProps & {expr?: Expr; talk?: boolean; look?: number; think?: boolean; col?: string}> = (
+  {expr = 'happy', talk, look = 0, think = false, col = '#36D6F0', ...p},
+) => {
+  const f = useCurrentFrame();
+  const blink = Math.floor(f / 12) % 2 === 0;
+  const hover = Math.sin(f / 9) * 10;
+  return (
+    <Perso {...p} ratio={1.05} seed={163} bob={1.4} talking={talk} hand="#DDE6FF">
+      <svg viewBox="0 0 560 590" width="100%" height="100%" style={{overflow: 'visible'}}>
+        <defs>
+          <linearGradient id="robcorps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F4F7FF" /><stop offset="1" stopColor="#B9C4E8" /></linearGradient>
+          <radialGradient id="robecran" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stopColor="#F2FDFF" /><stop offset="1" stopColor="#A8E8F6" /></radialGradient>
+        </defs>
+        <g transform={`translate(0 ${hover})`}>
+          {/* antenne */}
+          <line x1={280} y1={70} x2={280} y2={20} stroke={K} strokeWidth={10} />
+          <circle cx={280} cy={14} r={20} fill={blink ? col : '#FFD640'} stroke={K} strokeWidth={7} />
+          {think ? [0, 1, 2].map((i) => (
+            <circle key={i} cx={330 + i * 34} cy={-20 - i * 18} r={10 + i * 3} fill="white" stroke={K} strokeWidth={5}
+              opacity={(Math.floor(f / 6) % 4) > i ? 1 : 0.25} />
+          )) : null}
+          {/* tête-écran */}
+          <rect x={70} y={70} width={420} height={300} rx={120} fill="url(#robcorps)" stroke={K} strokeWidth={12} />
+          <rect x={110} y={110} width={340} height={220} rx={90} fill="url(#robecran)" stroke={K} strokeWidth={8} />
+          <path d="M 150 140 Q 170 120 220 118" fill="none" stroke="white" strokeWidth={10} strokeLinecap="round" opacity={0.35} />
+          {/* oreilles */}
+          <rect x={36} y={170} width={44} height={100} rx={18} fill={col} stroke={K} strokeWidth={8} />
+          <rect x={480} y={170} width={44} height={100} rx={18} fill={col} stroke={K} strokeWidth={8} />
+          {/* corps */}
+          <path d="M 170 380 L 390 380 Q 430 380 420 430 L 400 540 Q 395 570 360 570 L 200 570 Q 165 570 160 540 L 140 430 Q 130 380 170 380 Z"
+            fill="url(#robcorps)" stroke={K} strokeWidth={11} />
+          <circle cx={280} cy={470} r={34} fill={col} stroke={K} strokeWidth={7} opacity={0.6 + 0.4 * Math.abs(Math.sin(f / 8))} />
+          <g transform="translate(280 470) scale(0.9)">
+            <path d="M -14 -10 L 0 -22 L 14 -10 L 6 -10 L 6 14 L -6 14 L -6 -10 Z" fill="white" />
+          </g>
+        </g>
+        {/* visage néon sur l'écran */}
+        <g transform={`translate(0 ${hover})`} >
+          <Face cx={280 + look * 6} cy={205} s={0.95} expr={expr} talk={talk} look={look} seed={163} gap={62} blush={false} />
+        </g>
+      </svg>
+    </Perso>
+  );
+};

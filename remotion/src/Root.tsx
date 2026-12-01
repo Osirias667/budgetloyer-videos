@@ -18,6 +18,7 @@ import {A_DURATIONS as A28, B_DURATIONS as B28, InflationPodium, Paie72Heures} f
 import {A_DURATIONS as A29, B_DURATIONS as B29, AbonnementsConseil, LettrePereNoel} from './episodes/2026-11-29';
 import {A_DURATIONS as A30, B_DURATIONS as B30, MeteoDecembre, SurvieBelleFamille} from './episodes/2026-11-30';
 import {A_DURATIONS as A01, B_DURATIONS as B01, FantomesNoel, SurvieBelleFamille2} from './episodes/2026-12-01';
+import {AssistantCadeaux, A_DURATIONS as A02, CarteMamie, B_DURATIONS as B02} from './episodes/2026-12-02';
 import {Galerie} from './Galerie';
 
 type EpProps = {durations: number[]; audio?: string};
@@ -59,5 +60,7 @@ export const RemotionRoot: React.FC = () => (
     {ep('survie-belle-famille-e1', SurvieBelleFamille as React.FC<EpProps>, B30)}
     {ep('survie-belle-famille-e2', SurvieBelleFamille2 as React.FC<EpProps>, A01)}
     {ep('fantomes-noel-4-fois', FantomesNoel as React.FC<EpProps>, B01)}
+    {ep('assistant-cadeaux', AssistantCadeaux as React.FC<EpProps>, A02)}
+    {ep('carte-mamie', CarteMamie as React.FC<EpProps>, B02)}
   </>
 );

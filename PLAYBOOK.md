@@ -132,7 +132,7 @@ Bonnes pratiques à reprendre de l'original : `skills/ig-carousel/SKILL.md` (num
 
 ### Boucle d'analyse à chaque session
 Stats des 14 derniers jours, sur chaque réseau :
-- TikTok, connecteur posts : TKPO02, 05, 06, 07, 08, 09, 10, 13, 15, 16.
+- TikTok, connecteur posts : TKPO02, 05, 06, 07, 08, 09, 10, 13, 15, 16. Lecture des colonnes (vérifiée le 1er déc. 2026) : TKPO02 = date, TKPO05 = texte, TKPO06 = durée de la vidéo, TKPO07 = vues.
 - Instagram, connecteur reels : IGRE02, 03, 11, 12, 21, 23, 24, 27, 28.
 - YouTube, connecteur « videos published in range » : YTVP02, 17, 06, 08, 09, 11, 12.
 
