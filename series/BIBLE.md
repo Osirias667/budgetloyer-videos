@@ -1,0 +1,50 @@
+# Bible des séries BudgetLoyer (décision du propriétaire, 2 déc. 2026)
+
+Depuis le 3 décembre 2026, **les 2 vidéos du jour sont des épisodes de séries**. Il y a 3 séries, et pas plus (consigne du propriétaire : « 3 séries max »). Version partagée et commentable : https://claude.ai/artifact/9shVdJWtzVs59DZJb1H9wq
+
+| Série | Style (bibliothèque Lemo-Opuscar) | Rôle | Personnages |
+|---|---|---|---|
+| Le Téléporteur à loyer | `scifi-toon` (Sci-Fi Sitcom Toon) | Faire rire | Gary, Vask |
+| La Coloc | `cel-anime-80s` (dessin animé années 80) | Être partagée (« c'est nous ») | Inès, Bastien, Momo |
+| Les conseils de Mamie Jo | `midcentury-toon` (cartoon années 50, film pédagogique) | Être enregistrée (astuce utile) | Mamie Jo |
+
+Format commun : vertical 1080x1920, 24 fps (fréquence des styles), 30 à 45 s, voix ElevenLabs (`eleven_v4`), sous-titres incrustés, musique et bruitages créés en code. BudgetLoyer.com arrive comme la chute de l'épisode, jamais comme le sujet.
+
+## Rotation
+Ordre fixe : Téléporteur → Coloc → Mamie Jo → Téléporteur → … La vidéo 1 du jour (10:00) est la série qui suit le dernier épisode publié dans `series/episodes.md`, la vidéo 2 (18:00 / 16:00) celle d'après. Les 3 séries reviennent donc tous les 1,5 jour.
+
+## Série 1 · Le Téléporteur à loyer
+Gary invente une machine absurde pour échapper à un problème d'argent ; Vask, blasé, le ramène à BudgetLoyer. Épisode 1 : `series/teleporteur/ep01/` (code complet, voix, mixage) = **modèle de toutes les suites** (mêmes personnages, appartement, portail, sous-titres, musique).
+
+| Personnage | Caractère | Voix ElevenLabs (voice_id) |
+|---|---|---|
+| Gary | Inventeur survolté, casque rouge, toujours une idée de trop | Julien `papd083UqIoSWdSkh3fG` |
+| Vask | Coloc blasé en peignoir, paupières lourdes, une phrase qui tue | Léon `5hs4q0PzlPQREPpq7uQ9` |
+
+Formule (30–35 s) : Gary dévoile la machine → Vask pose une question à plat → un autre monde absurde lié au problème (nouvelle « dimension » avec son étiquette de terminal et sa palette) → la facture ou l'échec → un silence → Vask sort BudgetLoyer. Ton sec, pauses gênées, une blague par plan, jamais de leçon.
+
+Idées : la machine à caution (Gary clone la caution… le propriétaire aussi) ; le rétrécisseur (rétrécir l'appart pour payer moins au m²) ; le voyage dans le temps (louer au prix de 1995… avec le salaire de 1995) ; le robot négociateur (il finit par augmenter son propre loyer).
+
+## Série 2 · La Coloc
+Trois colocs au rapport à l'argent opposé ; chaque épisode se résout quand quelqu'un ouvre enfin BudgetLoyer (mode Foyer : frais communs partagés). Le but : que le public tague son coloc.
+
+| Personnage | Caractère | Voix ElevenLabs (voice_id) |
+|---|---|---|
+| Inès | Dépensière joyeuse, « c'est qu'une fois » | Philippine `Yx2a8qp2EqI9c5i8MzBo` |
+| Bastien | Radin méthodique, divise tout au centime | David (ivoirien) `qGwq3bbZd3aOEpsBcuc6` |
+| Momo | Procrastinateur, « je verrai demain », toujours sur le canapé | Félix (québécois) `RBhYSNMNu6b2CGZ9Fn1M` |
+
+Décor fixe : le salon de la coloc, le soir, lumières de la ville. Formule (30–40 s) : situation qu'on reconnaît → chacun réagit selon son caractère → ça dégénère → un chiffre tombe → BudgetLoyer remet tout le monde d'accord → dernière réplique de Momo. Sitcom bienveillante : personne n'est le méchant. Expressions régionales légères permises (une par réplique au plus, jamais une caricature).
+
+Idées : la facture d'électricité (Bastien veut payer au prorata des prises) ; le 30 du mois (12 € pour 9 jours) ; le loyer augmente (Momo l'apprend avec trois mois de retard) ; qui a mangé le fromage à 7 € ; le nouveau coloc (payer selon la taille des chambres).
+
+## Série 3 · Les conseils de Mamie Jo
+Une mamie malicieuse explique une astuce budget par épisode, en 3 étapes numérotées, comme un film pédagogique des années 50.
+
+| Personnage | Caractère | Voix ElevenLabs (voice_id) |
+|---|---|---|
+| Mamie Jo | Franche, pince-sans-rire, « de mon temps… », taquine sans faire la morale | Grandma Clo `EMuO6fFLrXKOryHzij6K` (même voix que la Mamie déjà connue du compte) |
+
+Formule (35–45 s) : phrase choc → 3 étapes numérotées (médaillons, flèches courbes, une image chacune) → le chiffre à retenir → « et pour le calcul, y a BudgetLoyer ». Le corps de Mamie Jo reste fixe, seuls mains, yeux et bouche bougent. **Chaque chiffre ou règle est vérifié dans une source lue pendant la session** (PLAYBOOK, section Actualité) ; en cas de doute, l'astuce change.
+
+Idées : la règle du tiers ; les 3 enveloppes (besoins, envies, épargne) ; vérifier ses APL avant de signer ; l'état des lieux en photos pour récupérer sa caution ; la chasse aux abonnements fantômes.
