@@ -6,3 +6,5 @@ La rotation (Téléporteur → Coloc → Mamie Jo) repart de la dernière ligne.
 |---|---|---|---|---|---|---|
 | 3 déc. 2026 (programmé le 2 déc.) | vidéo 1 · 10:00 | Le Téléporteur à loyer | 1 | Le téléporteur à loyer | videos/2026-12/budgetloyer_teleporteur_ep01.mp4 | series/teleporteur/ep01 |
 | 3 déc. 2026 (programmé le 2 déc.) | vidéo 2 · 18:00 (YouTube 16:00) | La Coloc | 1 | La facture d'élec | videos/2026-12/budgetloyer_coloc_ep01.mp4 | series/coloc/ep01 |
+| 4 déc. 2026 (programmé le 3 déc.) | vidéo 1 · 10:00 | Les conseils de Mamie Jo | 1 | Récupérer ta caution | videos/2026-12/budgetloyer_mamiejo_ep01.mp4 | series/mamie-jo/ep01 |
+| 4 déc. 2026 (programmé le 3 déc.) | vidéo 2 · 18:00 (YouTube 16:00) | Le Téléporteur à loyer | 2 | Le duplicateur de cadeaux | videos/2026-12/budgetloyer_teleporteur_ep02.mp4 | series/teleporteur/ep02 |
