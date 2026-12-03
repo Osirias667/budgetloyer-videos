@@ -5,7 +5,7 @@ Depuis le 3 décembre 2026, **les 2 vidéos du jour sont des épisodes de série
 | Série | Style (bibliothèque Lemo-Opuscar) | Rôle | Personnages |
 |---|---|---|---|
 | Le Téléporteur à loyer | `scifi-toon` (Sci-Fi Sitcom Toon) | Faire rire | Gary, Vask |
-| La Coloc | `cel-anime-80s` (dessin animé années 80) | Être partagée (« c'est nous ») | Inès, Bastien, Momo |
+| La Coloc | `hd-2d` (diorama éclairé, depuis l'ép. 2 ; ép. 1 en `cel-anime-80s`) | Être partagée (« c'est nous ») | Inès, Bastien, Momo |
 | Les conseils de Mamie Jo | `midcentury-toon` (cartoon années 50, film pédagogique) | Être enregistrée (astuce utile) | Mamie Jo |
 
 Format commun : vertical 1080x1920, 24 fps (fréquence des styles), 30 à 45 s, voix ElevenLabs (`eleven_v4`), sous-titres incrustés, musique et bruitages créés en code. BudgetLoyer.com arrive comme la chute de l'épisode, jamais comme le sujet.
@@ -26,6 +26,7 @@ Formule (30–35 s) : Gary dévoile la machine → Vask pose une question à pla
 Idées : la machine à caution (Gary clone la caution… le propriétaire aussi) ; le rétrécisseur (rétrécir l'appart pour payer moins au m²) ; le voyage dans le temps (louer au prix de 1995… avec le salaire de 1995) ; le robot négociateur (il finit par augmenter son propre loyer).
 
 ## Série 2 · La Coloc
+**Changement de style (décision du propriétaire, 3 déc. 2026, après l'ép. 1 : style années 80 jugé « trop simple / plat »).** Depuis l'ép. 2, La Coloc se fait dans le style Lemo-Opuscar `hd-2d` : l'appartement en petit diorama 3D éclairé (lampes, guirlandes et néons de la ville qui projettent de vraies ombres, brouillard léger, flou tilt-shift), Inès, Bastien et Momo en sprites pixel originaux qui gardent leur caractère, leurs couleurs repères (Inès rousse en rose, Bastien à lunettes avec carnet, Momo au bonnet turquoise et sweat orange) et leurs voix. L'ép. 2 construit le nouveau modèle (`series/coloc/ep02/`) ; ne plus repartir de `series/coloc/ep01/` (gardé comme archive). Repli si le rendu HD-2D échoue ou ne tient pas dans la session : version enrichie du style années 80 (visages redessinés, ombres et lumières, profondeur, décors détaillés, mouvements de caméra), jamais la version plate de l'ép. 1, et le noter au journal.
 Trois colocs au rapport à l'argent opposé ; chaque épisode se résout quand quelqu'un ouvre enfin BudgetLoyer (mode Foyer : frais communs partagés). Le but : que le public tague son coloc.
 
 | Personnage | Caractère | Voix ElevenLabs (voice_id) |
