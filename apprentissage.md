@@ -240,6 +240,15 @@
 - Programmation du 5 déc. : aucun post existant ce jour-là avant la session.
 - La Coloc passe en diorama pixel éclairé dès l'ép. 2 (décision du propriétaire du 3 déc.) : nouveau modèle `series/coloc/ep02/`.
 
+## Analyse du 5 décembre 2026 (soir, 14 derniers jours ; programmation du 6 déc. NON FAITE)
+- **Instagram, séries après ~48 h** : **La Coloc ép. 1** (3 déc. 18:00) monte à **449 vues, 559 comptes, 21,9 s vues, 70,8 %** (270 à ~27 h : 2e vague, comme la carte de Mamie) : meilleur épisode de série. Téléporteur ép. 1 (3 déc. 10:00) quasi figé : 293 vues, 311 comptes, 12,2 s, 59,7 %. Mamie Jo ép. 1 (4 déc. 10:00, ~35 h) : 106 vues, 115 comptes, 8,1 s, 51,9 % (au plateau du matin). Téléporteur ép. 2 (4 déc. 18:00, ~27 h) : 119 vues, 129 comptes, 10,4 s, 68 %. Épisodes du 5 déc. pas encore dans les stats.
+- Lecture provisoire (2 épisodes au plus par série, pas de conclusion avant 3) : La Coloc (histoire humaine à plusieurs, débat « qui paie ») retrouve le profil des sorties de plateau (> 20 s vues) ; le Téléporteur a la durée vue la plus faible des vidéos à voix (10-12 s) ; Mamie Jo ép. 1 du matin reste au plateau. À rejuger le 6-7 déc. (Téléporteur ép. 2 et Mamie Jo ép. 1 à 48 h, Coloc ép. 2 et Mamie Jo ép. 2).
+- TikTok (TKPO07 = vues) : toujours 0 à 3 vues pour les vidéos depuis le 27 nov. (Téléporteur ép. 1 : 3 ; Coloc ép. 1, Mamie Jo ép. 1, Téléporteur ép. 2 : 0). Anciennes vidéos figées (je sors pas 711, marché de Noël 259).
+- YouTube : données jusqu'au 2 déc. ; assistant cadeaux 3 vues, belle-famille é1 10, é2 9 ; le reste 0 à 3.
+- 5 dernières descriptions relues (4 déc. Téléporteur ép. 2 et Mamie Jo ép. 1, 3 déc. Coloc ép. 1 et Téléporteur ép. 1, 2 déc. carte de Mamie) : format court tenu ; CTA 2 sur 5.
+- Veille : recherches faites (actualité budget-logement, tendances TikTok de décembre : startups.co.uk, socialpilot.co, virlo.ai/trends/2026-12, déjà notées les 3 et 4 déc.) ; aucune source ouverte ni aucun fait retenu, faute de production ce jour.
+- **Production bloquée** : l'installation de Lemo-Opuscar (`setup.sh deps`, puis `npm install` seul) a été refusée par le contrôle d'autorisation de l'environnement d'exécution. Sans la bibliothèque (`/core/lib.js`, three.js, `core/render/*.mjs`), aucun épisode ne peut être rendu. Rien n'a été programmé pour le 6 déc. (Téléporteur ép. 3 et Coloc ép. 3 restent les prochains de la rotation).
+
 ## Ce qui marche
 - **Piste (Instagram, 3 cas)** : les histoires à voix de 18:00 peuvent démarrer lentement puis passer 700-1 000 vues à 48 h (carte de Mamie : 136 → 762). Juger à 48 h minimum.
 - **Confirmé (4 vidéos à plus de 48 h)** : le format de publication en place depuis le 10 nov. (accroche complète dès l'image 1, 5 hashtags, description au format, audio doux) fait passer TikTok de ~260 à 740-785 vues, pour les jeux comme pour le POV d'objet en série.
