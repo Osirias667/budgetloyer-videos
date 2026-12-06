@@ -1,0 +1,175 @@
+// La Coloc — le salon en diorama (coupe : mur du fond + mur gauche), le soir. Lumière froide de la ville par la fenêtre,
+// lampe chaude, et le sapin dont la guirlande s'allume (les ombres des sprites sautent sur le parquet).
+import * as THREE from 'three';
+import { PX, ramp, hex, h2, fbm, texOf, woodPlanks, plaster, glow, mulberry } from './px.js';
+import { mat, mesh, box } from './kit.js';
+import { particles, flick } from './fx.js';
+import { makeChar } from './chars.js';
+import { T, VO, SHOTS } from './story.js';
+import { seg, ss, track, lerp, clamp } from '/core/lib.js';
+
+let LIPS = {};
+export async function salonReady() { try { LIPS = await (await fetch('voices/lips.json')).json(); } catch (e) { } }
+
+function fabric(w, h, cols, seed) { const P = new PX(w, h), Rr = ramp(cols, .45); P.fill((x, y) => { let v = .5 + (fbm(x * .2, y * .2, seed) - .5) * .5 + ((x + y) % 3 === 0 ? -.06 : 0); if (y % 12 === 0) v -= .15; return Rr(v, x, y); }); return P.done(); }
+function rugTex() { const P = new PX(96, 64), A = ramp(['#3a1622', '#6a2433', '#8e3442', '#b85a52'], .45), B = ramp(['#d8b86a', '#f0d690'], .45);
+  P.fill((x, y) => { const bx = Math.min(x, 95 - x), byy = Math.min(y, 63 - y), e = Math.min(bx, byy); if (e < 3) return B(.5, x, y); if (e < 5) return A(.2, x, y); const d = Math.abs(((x - 48) / 40)) + Math.abs((y - 32) / 24); if (Math.abs(d - .6) < .06 || Math.abs(d - .3) < .05) return B(.4, x, y); return A(.5 + (fbm(x * .1, y * .1, 5) - .5) * .4, x, y); }); return P.done(); }
+function cityTex() {   // la ville la nuit derrière la vitre (pixels émissifs)
+  const W = 64, H = 48, P = new PX(W, H), E = new PX(W, H), S = ramp(['#0b1230', '#18275a', '#2c4686'], .45), B = ramp(['#0a0c1a', '#141a30', '#1e2644'], .45), L = ramp(['#ff9a3a', '#ffc860', '#ffe9b0'], .3);
+  const tops = []; let x = 0; const R = mulberry(4); while (x < W) { const w = 5 + Math.floor(R() * 8), hgt = 12 + Math.floor(R() * 26); tops.push([x, w, H - hgt]); x += w + (R() < .3 ? 1 : 0); }
+  P.fill((x, y) => { for (const [bx, bw, by] of tops) if (x >= bx && x < bx + bw && y >= by) { if ((x - bx) % 3 === 1 && (y - by) % 4 === 2 && h2(x, y, 7) > .45) { const c = L(h2(x, y, 3), x, y); E.set(x, y, c); return c; } return B(.4 + h2(bx, 0, 2) * .4, x, y); } const c = S(1 - y / H * .9, x, y); if (h2(x, y, 9) > .985 && y < 20) { E.set(x, y, [200, 210, 255]); return [200, 210, 255]; } return c; });
+  return { map: texOf(P.done()), em: texOf(E.done()) };
+}
+function needles() { const P = new PX(48, 48), G = ramp(['#0a2418', '#123c26', '#1d5a34', '#2f7a44', '#4e9a52'], .45); P.fill((x, y) => { const v = .3 + fbm(x * .4, y * .7, 3) * .6 + (((x * 3 + y * 5) % 7) === 0 ? .2 : 0) - (y % 8 === 0 ? .15 : 0); return G(v, x, y); }); return P.done(); }
+
+export function buildSalon() {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2('#141a33', .018);
+  scene.background = new THREE.Color('#06070f');
+  const hemi = new THREE.HemisphereLight('#4a5c9a', '#140c10', 1.05); scene.add(hemi);
+  const moon = new THREE.DirectionalLight('#8fa8e0', .9); moon.position.set(-3, 9, -9); moon.target.position.set(0, 0, 0);
+  moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 }); moon.shadow.bias = -.0008; moon.shadow.normalBias = .02;
+  scene.add(moon, moon.target);
+
+  // —— sol, murs, plinthes ——
+  const floorM = mat(woodPlanks(96, 96, { pw: 5, len: 48, seed: 3, cols: ['#2a170f', '#4a2a18', '#6e4124', '#8e5a32', '#a87444'] }));
+  scene.add(mesh(new THREE.BoxGeometry(8.4, .3, 6.4).translate(0, -.15, 0), floorM));
+  const wallM = mat(plaster(96, 96, { seed: 4, wall: ['#3b4566', '#4d5a82', '#61709c', '#7584b0'], beams: [] }));
+  const wallB = mesh(new THREE.BoxGeometry(8.4, 2.8, .2).translate(0, 1.4, -3.1), wallM);
+  const wallL = mesh(new THREE.BoxGeometry(.2, 2.8, 6.4).translate(-4.1, 1.4, 0), wallM);
+  scene.add(wallB, wallL);
+  const trimM = mat(woodPlanks(48, 48, { pw: 48, len: 96, seed: 6, nails: false, cols: ['#d8cfc0', '#ece4d6', '#fbf6ea'] }));
+  scene.add(box(8.4, .12, .06, trimM).translateZ(-2.98), box(.06, .12, 6.4, trimM).translateX(-3.98));
+  // fenêtre (ville la nuit) + encadrement + rebord
+  const CT = cityTex();
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.5), new THREE.MeshStandardMaterial({ map: CT.map, emissiveMap: CT.em, emissive: '#ffffff', emissiveIntensity: 1.6, roughness: .5 }));
+  win.position.set(-.6, 1.65, -2.995); scene.add(win);
+  for (const [w, h, x, y] of [[2.4, .1, -.6, 2.45], [2.4, .12, -.6, .86], [.1, 1.6, -1.75, 1.65], [.1, 1.6, .55, 1.65], [.06, 1.5, -.6, 1.65]]) { const b = box(w, h, .1, trimM); b.position.set(x, y - h / 2, -2.96); scene.add(b); }
+  const winL = new THREE.PointLight('#7f9cff', 5, 6, 2); winL.position.set(-.6, 1.7, -2.4); scene.add(winL);
+  // guirlande lumineuse au-dessus de la fenêtre
+  const bulbCols = ['#ffcf6a', '#ff6a8a', '#7fe0ff', '#9aff8a'];
+  const wireBulbs = [];
+  for (let i = 0; i < 14; i++) { const u = i / 13, x = -1.8 + u * 2.4, y = 2.55 - Math.sin(u * Math.PI) * .18; const s = new THREE.Mesh(new THREE.SphereGeometry(.035, 6, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(bulbCols[i % 4]).multiplyScalar(2.2) })); s.position.set(x, y, -2.92); scene.add(s); wireBulbs.push(s); }
+  // tableau + étagère
+  const frame = box(.9, .6, .05, mat(fabric(24, 16, ['#2a3a5a', '#e0a83a', '#ff5aa5', '#1fb4a2'], 2))); frame.position.set(2.2, 1.55, -2.98); scene.add(frame);
+  const shelf = box(1.0, .06, .3, mat(woodPlanks(48, 48, { pw: 6, seed: 9 }))); shelf.position.set(-3.6, 1.6, 1.2); scene.add(shelf);
+  [[-3.85, 1.2, '#c0337e'], [-3.75, 1.35, '#1fb4a2'], [-3.65, 1.0, '#e0a83a']].forEach(([x, z, c]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(.08, .26, .2).translate(0, .13, 0), new THREE.MeshStandardMaterial({ color: c, roughness: .8 })); b.position.set(-3.82, 1.63, z); b.castShadow = true; scene.add(b); });
+  // porte (mur gauche)
+  const door = box(.08, 2.0, .95, mat(woodPlanks(48, 48, { pw: 48, seed: 12, nails: false, cols: ['#3a2a20', '#5a4030', '#77583e'] }))); door.position.set(-3.98, 0, -.6); scene.add(door);
+
+  // —— tapis, canapé, table basse, lampe ——
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.2), new THREE.MeshStandardMaterial({ map: texOf(rugTex()), roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(.9, .012, -1.0); rug.receiveShadow = true; scene.add(rug);
+  const sofaM = mat(fabric(48, 48, ['#123a3a', '#1c5654', '#2a726c', '#3e8e84'], 5));
+  const sofa = new THREE.Group();
+  sofa.add(box(2.4, .42, .9, sofaM)); const back = box(2.4, .55, .25, sofaM); back.position.set(0, .42, -.33); sofa.add(back);
+  for (const s of [-1, 1]) { const a = box(.22, .62, .9, sofaM); a.position.set(s * 1.2, 0, 0); sofa.add(a); }
+  const cush = box(.5, .36, .14, mat(fabric(24, 24, ['#5a2410', '#c85a2a', '#ff8a3c'], 8))); cush.position.set(-.8, .42, -.15); cush.rotation.z = .25; sofa.add(cush);
+  sofa.position.set(1.4, 0, -2.45); scene.add(sofa);
+  const tableM = mat(woodPlanks(48, 48, { pw: 6, len: 48, seed: 14, cols: ['#1e120c', '#3a2416', '#563620', '#70482a'] }));
+  const table = new THREE.Group(); table.add(box(1.2, .06, .6, tableM).translateY(.36)); for (const [x, z] of [[-.52, -.24], [.52, -.24], [-.52, .24], [.52, .24]]) { const l = box(.06, .36, .06, tableM); l.position.set(x, 0, z); table.add(l); }
+  table.position.set(1.4, 0, -1.0); scene.add(table);
+  // sur la table : tasses + manette + carton de déco
+  const mug = (x, z, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.05, .045, .1, 8).translate(0, .05, 0), new THREE.MeshStandardMaterial({ color: c, roughness: .6 })); m.position.set(x, .42, z); m.castShadow = true; scene.add(m); };
+  mug(1.0, -1.1, '#f6f2e6'); mug(1.15, -.9, '#ff5aa5');
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(.16, .14, .02, 16).translate(0, .01, 0), new THREE.MeshStandardMaterial({ color: '#f4f0e4', roughness: .5 })); plate.position.set(1.4, .42, -1.05); plate.castShadow = true; scene.add(plate);
+  const rind = new THREE.Mesh(new THREE.BoxGeometry(.14, .03, .05).translate(0, .015, 0), new THREE.MeshStandardMaterial({ color: '#e0a83a', roughness: .7 })); rind.position.set(1.38, .44, -1.05); rind.rotation.y = .5; rind.castShadow = true; scene.add(rind);
+  const tag = new THREE.Mesh(new THREE.BoxGeometry(.09, .005, .06), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9 })); tag.position.set(1.48, .44, -.98); tag.rotation.y = -.3; scene.add(tag);
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(.2, .04, .1).translate(0, .02, 0), new THREE.MeshStandardMaterial({ color: '#2a2a34' })); pad.position.set(1.7, .42, -1.0); pad.rotation.y = .4; scene.add(pad);
+  const carton = box(.55, .3, .4, mat(woodPlanks(24, 24, { pw: 24, seed: 3, nails: false, cols: ['#6a4a28', '#8c6a3c', '#a8844e'] }))); carton.position.set(-.3, 0, -1.9); carton.rotation.y = .3; scene.add(carton);
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), new THREE.MeshStandardMaterial({ color: ['#ff5aa5', '#e0a83a', '#1fb4a2', '#c0337e'][i], roughness: .25, metalness: .4 })); b.position.set(-.45 + i * .1, .33, -1.85 - (i % 2) * .08); scene.add(b); }
+  // lampe sur pied
+  const lampG = new THREE.Group();
+  lampG.add(box(.05, 1.55, .05, tableM));
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(.18, .28, .3, 12, 1, true), new THREE.MeshStandardMaterial({ color: '#f3d6a0', emissive: '#ffb050', emissiveIntensity: 1.4, side: THREE.DoubleSide })); shade.position.y = 1.62; lampG.add(shade);
+  const lampL = new THREE.PointLight('#ffb060', 7, 7, 2); lampL.position.set(0, 1.45, .3); lampL.castShadow = true; lampL.shadow.mapSize.set(512, 512); lampL.shadow.bias = -.004; lampG.add(lampL);
+  const lampGl = glow('#ffc070', 1.3, .9); lampGl.position.y = 1.62; lampG.add(lampGl);
+  lampG.position.set(3.3, 0, -2.5); scene.add(lampG);
+  // lueur de la télé (hors champ, devant le canapé)
+  const tv = new THREE.PointLight('#6fb8ff', 2.5, 5, 2); tv.position.set(1.6, .9, .9); scene.add(tv);
+
+  // —— le sapin ——
+  const sapin = new THREE.Group(), nm = mat(needles());
+  [[0, .95, .7], [.55, .8, .56], [1.0, .62, .44], [1.4, .42, .3]].forEach(([y, r, h]) => { const c = mesh(new THREE.ConeGeometry(r, h + .45, 10, 2, false).translate(0, (h + .45) / 2, 0), nm); c.position.y = y + .22; sapin.add(c); });
+  const pot = box(.42, .3, .42, mat(woodPlanks(24, 24, { pw: 24, seed: 2, nails: false, cols: ['#4a1e18', '#7a2e24', '#a43c2e'] }))); sapin.add(pot);
+  const lights = []; const R = mulberry(11);
+  for (let i = 0; i < 34; i++) { const u = i / 34, y = .4 + u * 1.75, r = (1 - u) * .88 + .08, a = u * Math.PI * 9 + R() * .3;
+    const s = new THREE.Mesh(new THREE.SphereGeometry(.035, 6, 4), new THREE.MeshBasicMaterial({ color: '#333', fog: false })); s.position.set(Math.cos(a) * r, y, Math.sin(a) * r); s.userData.c = new THREE.Color(bulbCols[i % 4]); s.userData.ph = R() * 6; sapin.add(s); lights.push(s); }
+  for (let i = 0; i < 9; i++) { const u = .15 + i / 10, a = i * 2.3, r = (1 - u) * .8 + .1; const b = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), new THREE.MeshStandardMaterial({ color: ['#ff5aa5', '#e0a83a', '#1fb4a2'][i % 3], roughness: .25, metalness: .5 })); b.position.set(Math.cos(a) * r, .4 + u * 1.75, Math.sin(a) * r); sapin.add(b); }
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(.11, 0), new THREE.MeshBasicMaterial({ color: '#333' })); star.position.y = 2.5; sapin.add(star);
+  const starGl = glow('#ffd070', 1.1, 1.0); starGl.position.y = 2.5; sapin.add(starGl);
+  const treeL = new THREE.PointLight('#ffb870', 0, 7, 2); treeL.position.set(.5, 1.3, .9); treeL.castShadow = true; treeL.shadow.mapSize.set(1024, 1024); treeL.shadow.bias = -.004; treeL.shadow.camera.near = .1; sapin.add(treeL);
+  const treeL2 = new THREE.PointLight('#ff7aa8', 0, 4, 2); treeL2.position.set(-.3, .8, .7); sapin.add(treeL2);
+  const treeGl = glow('#ffc890', 3.2, .5); treeGl.position.y = 1.3; sapin.add(treeGl);
+  sapin.position.set(-2.5, 0, -1.9); scene.add(sapin);
+
+  // poussière qui flotte dans la lumière
+  const dust = particles(70, (i, t, o) => { o.x = -3 + ((i * 7.31) % 6.5) + Math.sin(t * .3 + i) * .2; o.y = .3 + ((i * 3.17 + t * .05) % 2.3); o.z = -2.6 + ((i * 5.7) % 4); o.a = .22; o.s = .025; o.r = 1; o.g = .9; o.b = .7; }, { soft: 1 });
+  scene.add(dust);
+
+  // —— personnages ——
+  const ines = makeChar('ines'), bastien = makeChar('bastien'), momo = makeChar('momo');
+  scene.add(ines.root, bastien.root, momo.root);
+  ines.root.position.set(-1.35, 0, -.55); bastien.root.position.set(.75, 0, .55); momo.root.position.set(1.15, .0, -1.75);
+  const fill = new THREE.PointLight('#9fb2e8', 1.6, 7, 2); scene.add(fill);
+
+  // —— caméras par plan : [pos a, pos b, look a, look b, fov] ——
+  const CAM = {
+    hook: [[2.7, 6.3, 8.6], [2.3, 5.7, 7.6], [-.4, .6, -1.2], [-.3, .7, -1.1], 42],
+    bastien: [[3.8, 4.2, 7.2], [3.5, 4.0, 6.7], [.75, .9, .1], [.8, .9, .15], 30],
+    duo: [[1.3, 3.6, 5.8], [.9, 3.4, 5.3], [-.35, .9, -.05], [-.3, .9, 0], 36],
+    momo: [[5.0, 4.4, 5.0], [4.7, 4.2, 4.6], [.9, .7, -1.7], [.9, .7, -1.7], 34],
+    ines2: [[1.3, 3.1, 4.3], [1.1, 2.95, 4.0], [-1.15, .95, -.6], [-1.15, .95, -.6], 30],
+    momo2: [[4.4, 3.6, 4.6], [4.1, 3.4, 4.2], [.95, .7, -1.7], [.95, .7, -1.7], 30],
+    deco: [[.5, 3.0, 3.5], [.2, 2.8, 3.1], [-1.9, 1.0, -1.25], [-1.95, 1.0, -1.3], 36],
+    app: [[3.5, 3.7, 6.0], [3.2, 3.5, 5.5], [1.05, 1.0, .35], [1.1, 1.0, .4], 28],
+    wide: [[3.1, 5.0, 7.1], [2.7, 4.6, 6.5], [-.2, .8, -.8], [-.2, .8, -.8], 40],
+    final: [[4.6, 4.0, 4.4], [4.3, 3.8, 4.0], [.95, .7, -1.7], [.95, .7, -1.7], 32],
+    end: [[2.4, 5.5, 7.6], [3.0, 7.4, 9.8], [-.4, .6, -1.2], [-.4, .6, -1.2], 42],
+  };
+  const speaking = t => { for (const v of VO) { const L = LIPS[v.id]; if (!L) continue; const k = Math.floor((t - v.t) * 24); if (k >= 0 && k < L.length) return { v, lv: L[k] }; } return null; };
+  const blinkAt = (t, off) => ((t + off) % 3.7) < .12;
+  const tf = (base, lv) => lv > .5 ? base + 'T2' : lv > .18 ? base + 'T1' : base;
+  const L = t => t < T.lightOn ? 0 : t < T.lightOn + .35 ? (Math.sin((t - T.lightOn) * 60) > 0 ? 1 : .15) : 1;
+
+  function update(t, shot, cam, post, renderer) {
+    const C = CAM[shot.id], u = ss(seg(t, shot.a, shot.b));
+    cam.position.set(...C[0].map((v, i) => lerp(v, C[1][i], u))); cam.fov = C[4]; cam.updateProjectionMatrix(); cam.lookAt(...C[2].map((v, i) => lerp(v, C[3][i], u)));
+    // lumière du sapin
+    const lv = L(t);
+    lights.forEach((s, i) => { const tw = .75 + .25 * Math.sin(t * 2.2 + s.userData.ph); s.material.color.copy(lv > .5 ? s.userData.c.clone().multiplyScalar(2.6 * tw) : new THREE.Color('#2a2a2a')); });
+    star.material.color.set(lv > .5 ? new THREE.Color('#ffe08a').multiplyScalar(3) : new THREE.Color('#5a5030'));
+    starGl.material.opacity = lv; treeGl.material.opacity = lv * .55;
+    treeL.intensity = 11 * lv * flick(t * .3, 2); treeL2.intensity = 4 * lv;
+    wireBulbs.forEach((s, i) => { const k = .7 + .3 * Math.sin(t * 1.7 + i); s.material.color.set(new THREE.Color(bulbCols[i % 4]).multiplyScalar(2.2 * k)); });
+    tv.intensity = 2.2 * (.8 + .2 * Math.sin(t * 7.3) * Math.sin(t * 2.1));
+    lampL.intensity = 7 * flick(t, 5) ** .3;
+    dust.userData.update(t);
+    // personnages : pose de base par moment + bouche selon la voix
+    const sp = speaking(t);
+    const mouth = who => (sp && sp.v.v === who ? sp.lv : 0);
+    // Inès
+    const id = shot.id;
+    let ib = { hook: 'idle0', duo: 'up', bastien: 'hip', momo: 'idle0', ines2: 'point', momo2: 'hip', app: 'idle0', wide: 'hip', final: 'idle0', end: 'idle0' }[id] || 'idle0', iflip = false;
+    let ifr = ib === 'idle0' ? (mouth('ines') > .18 ? (mouth('ines') > .5 ? 't2' : 't1') : (blinkAt(t, 0) ? 'blink' : (id === 'duo' ? 'smile' : 'idle0'))) : (ib === 'up' && mouth('ines') <= .18 ? 'up' : tf(ib, mouth('ines')));
+    if (ib === 'up' && mouth('ines') > .18) ifr = mouth('ines') > .5 ? 'upT2' : 'upT1';
+    ines.frame(ifr); ines.face(cam, iflip);
+    // Bastien (regarde vers la gauche)
+    let bb = t < T.app - .4 ? 'carnet' : t < 26.4 ? 'phone' : 'idle0';
+    let bfr;
+    if (bb === 'idle0') bfr = mouth('bastien') > .18 ? (mouth('bastien') > .5 ? 't2' : 't1') : (blinkAt(t, 1.3) ? 'blink' : 'idle0');
+    else bfr = mouth('bastien') > .18 ? tf(bb, mouth('bastien')) : (bb === 'carnet' && blinkAt(t, 1.3) ? 'carnetB' : bb);
+    bastien.frame(bfr); bastien.face(cam, true);
+    // Momo (assis au canapé)
+    const mm = mouth('momo');
+    let mfr = mm > .18 ? (mm > .5 ? 'sitT2' : 'sitT1') : (blinkAt(t, 2.1) ? 'sitB' : (Math.floor(t * 1.3) % 2 ? 'sit1' : 'sit0'));
+    momo.frame(mfr); momo.face(cam, false);
+    // remplissage froid devant le personnage cadré
+    const hero = { hook: bastien, bastien: bastien, app: bastien, duo: ines, ines2: ines, momo: momo, momo2: momo, final: momo }[shot.id] || ines;
+    fill.position.copy(hero.root.position).add(new THREE.Vector3(.4, 1.6, 2.0));
+    const fp = (hero.root.position.clone()).setY(.8);
+    post.dof.focus = cam.position.distanceTo(fp); post.dof.aper = 260; post.dof.maxCoc = 20;
+    post.bloom.strength = .6; post.bloom.threshold = .8; renderer.toneMappingExposure = 1.25 + .12 * lv;
+    post._hero = hero.root;
+  }
+  return { scene, update };
+}
