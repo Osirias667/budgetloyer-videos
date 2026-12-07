@@ -264,6 +264,19 @@
 - Programmation du 7 déc. : aucun post existant ce jour-là avant la session ; 6 posts créés et vérifiés (draft false).
 - Dimanche : pas de bilan hebdomadaire (prochain lundi 7 déc., à faire à la prochaine session du lundi soir si elle tombe le lundi).
 
+## Analyse du 7 décembre 2026 (14 derniers jours ; programmation du 8 déc. NON FAITE)
+- **Instagram : le Téléporteur sort du plateau pour la 1re fois.** Ép. 3 « Le rétrécisseur » (6 déc. 13:00, 29,4 s) : **1 125 vues, 1 262 comptes, 16,9 s vues, 76,6 %** (record de % vu du compte) à ~31 h. L'hypothèse de l'ép. 3 (gag plus court et plus visuel, question à réponse en un nombre → durée vue > 13 s) est validée sur ce cas. Créneau inhabituel (13:00, rattrapage) : un seul cas, ne pas en conclure sur l'heure.
+- **Séries, comparaison à 3 épisodes (règle atteinte pour le Téléporteur et La Coloc ; Mamie Jo ép. 3 publiée le 7 déc., pas encore dans les stats)** :
+  - Le Téléporteur : 293 / 167 / 1 125 vues ; 12,2 / 11,6 / 16,9 s ; médiane 293, moyenne ≈ 530 vues, ≈ 13,6 s.
+  - La Coloc : 449 / 760 / 133 vues (ép. 3 « Le comté » à ~27 h seulement, à rejuger) ; 21,9 / 20,6 / 12,8 s ; moyenne des ép. 1-2 ≈ 605 vues, ≈ 21 s.
+  - Mamie Jo : 107 / 102 vues (ép. 2 à ~51 h : pas de 2e vague) ; 7,9 / 6,5 s ; 51 % / 37 %.
+  - Lecture : La Coloc et le Téléporteur font tous deux des sorties de plateau ; La Coloc retient le plus longtemps (≈ 21 s), le Téléporteur le mieux en % (court). **Mamie Jo reste au plateau, avec la durée vue la plus faible de toutes les vidéos à voix** : si l'ép. 3 (49 s) ne dépasse pas 12 s et 200 vues à 48 h, passer l'ép. 4 sous 35 s avec un personnage en face (petit-fils qui pose la question), comme prévu au test 74.
+- TikTok (TKPO06 = durée, TKPO07 = vues) : toujours 0 à 3 vues pour toutes les vidéos depuis le 27 nov. (séries comprises). Rien de nouveau côté compte.
+- YouTube : données jusqu'au 5 déc. ; Coloc ép. 1 22 vues (meilleur Short récent), Mamie Jo ép. 1 12, assistant cadeaux 8 ; le reste 0 à 3.
+- 5 dernières descriptions relues (7 déc. Téléporteur ép. 4 et Mamie Jo ép. 3, 6 déc. Coloc ép. 3 et Téléporteur ép. 3, 5 déc. Mamie Jo ép. 2) : format court tenu (une ligne, 5 hashtags) ; CTA 1 sur 5 → prochain jour : CTA oui sur La Coloc (mode Foyer).
+- Veille : recherche faite (tendances TikTok de décembre 2026 : que.es, gensdinternet.fr, socialpilot.co, déjà notés les 4 et 6 déc.) ; aucune nouvelle source ouverte ni aucun fait retenu, faute de production.
+- **Production bloquée (comme le 5 déc.)** : dans la session planifiée, l'installation des dépendances de Lemo-Opuscar (`setup.sh deps`, puis `npm install` seul) a été refusée par le contrôle d'autorisation de l'environnement d'exécution ; le clonage du dépôt passe, mais sans `node_modules` (three.js, playwright-core) aucun épisode ne peut être rendu. Rien n'a été programmé pour le 8 déc. (getScheduledPosts du 8 déc. vide). Aucune voix ElevenLabs générée. La rotation reste : prochaine vidéo 1 = La Coloc ép. 4, vidéo 2 = Mamie Jo ép. 4. Le 6 déc., c'est l'accord du propriétaire en direct qui avait débloqué l'installation : une session planifiée ne peut pas l'obtenir seule.
+
 ## Ce qui marche
 - **Piste séries (2 épisodes chacune, 6 déc.)** : La Coloc (≈ 544 vues, ≈ 21 s) > Téléporteur (≈ 230 vues, ≈ 12 s) > Mamie Jo (≈ 70 vues, ≈ 8 s). À confirmer avec les ép. 3 (7-8 déc.) ; si l'ordre tient, rapprocher le Téléporteur et Mamie Jo de ce qui marche dans La Coloc (situation du quotidien vécue par des personnages, débat « qui paie », destinataire précis).
 - **Piste (Instagram, 3 cas)** : les histoires à voix de 18:00 peuvent démarrer lentement puis passer 700-1 000 vues à 48 h (carte de Mamie : 136 → 762). Juger à 48 h minimum.
@@ -435,6 +448,14 @@ _Rien de confirmé pour l'instant._
 - Nouveaux éléments dans `bl.py` (12 nov.) : `carte_perso`, `billet_perso` (objets parlants génériques, visage commun `_face`), `bg_ring` (ring de match).
 
 ## Bilans hebdomadaires
+### Semaine du 30 novembre au 6 décembre 2026 (bilan du lundi 7)
+- Instagram : **meilleure semaine du compte**. Médiane de portée ≈ 285 vues sur 14 Reels (102 à 1 125), contre ≈ 112 la semaine précédente (×2,5) ; **5 Reels au-dessus de 700 vues** (belle-famille é1 1 063, é2 1 002, Téléporteur ép. 3 1 125, carte de Mamie 762, Coloc ép. 2 760) contre 4. Durée vue médiane ≈ 17 s (6,5 à 25,7 s), contre ≈ 7 s. Record de durée vue : belle-famille é1 (25,7 s) ; record de % vu : Téléporteur ép. 3 (76,6 %).
+- TikTok : 0 à 3 vues par vidéo toute la semaine (chute depuis le 27 nov., réelle selon TikTok Studio). Aucun changement de réglage n'a fait repartir le compte ; le label IA (`isAigc: true`) est actif depuis le 7 déc. : à observer.
+- YouTube : toujours quasi nul (0 à 22 vues par Short).
+- Ce qui a marché : histoires humaines avec voix (Survie belle-famille), séries La Coloc et Téléporteur (gag court et visuel), suites annoncées même le matin.
+- Ce qui n'a pas marché : Mamie Jo (tuto à un personnage, 6,5-7,9 s), formats nouveaux de 18:00 sans personnages familiers (fantômes 255, météo 108) ; production bloquée deux sessions sur sept (installation de Lemo-Opuscar refusée en session planifiée : 5 et 7 déc.).
+- Changement décidé pour la semaine du 7 au 13 déc. : garder la rotation des 3 séries ; Téléporteur ≤ 30 s avec un gag visuel unique et une question en un nombre ; Mamie Jo raccourcie (≤ 35 s) avec un interlocuteur si l'ép. 3 reste sous 12 s ; La Coloc garde sa boucle « qui paie ? ». **À régler par le propriétaire** : autoriser durablement l'installation de Lemo-Opuscar dans les sessions planifiées (ou fournir un environnement où `node_modules` est déjà installé), sinon les séries ne peuvent pas être produites sans lui.
+
 ### Semaine du 23 au 29 novembre 2026 (bilan du lundi 30)
 - TikTok : **médiane d'environ 235 vues sur les 8 vidéos du 23 au 26 nov.** (222 à 250), contre ~265 la semaine précédente ; aucune 2e vague cette semaine. Les 6 vidéos du 27 au 29 nov. sont à 0-4 vues dans Metricool (anomalie à vérifier dans TikTok Studio, voir l'analyse du 30 nov.). Partages : 1 sur tout le compte.
 - Instagram : **meilleure semaine du compte**. Médiane de portée ≈ 112 vues, mais **4 Reels sortent du plateau** : sapin (1 065 vues, 1 325 comptes), réveillon v4 (1 063, 20,3 s vues, record), paie 72 h (1 087, 1 254 comptes, 15,9 s), lettre au Père Noël (398 vues à ~27 h, 18,2 s), contre 0 la semaine précédente. Durée vue médiane ≈ 7 s, mais **14,5 à 20,3 s pour les 4 vidéos voix + DA 2.5D** (sauf le podium, 5,6 s).
