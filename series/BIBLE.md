@@ -45,6 +45,7 @@ Une mamie malicieuse explique une astuce budget par épisode, en 3 étapes numé
 | Personnage | Caractère | Voix ElevenLabs (voice_id) |
 |---|---|---|
 | Mamie Jo | Franche, pince-sans-rire, « de mon temps… », taquine sans faire la morale | Grandma Clo `EMuO6fFLrXKOryHzij6K` (même voix que la Mamie déjà connue du compte) |
+| Léo (depuis l'ép. 5, test 74) | Petit-fils, sweat vert sauge, inquiet puis rassuré ; pose la question de l'épisode | Julien `papd083UqIoSWdSkh3fG` |
 
 Formule (35–45 s) : phrase choc → 3 étapes numérotées (médaillons, flèches courbes, une image chacune) → le chiffre à retenir → « et pour le calcul, y a BudgetLoyer ». Le corps de Mamie Jo reste fixe, seuls mains, yeux et bouche bougent. **Chaque chiffre ou règle est vérifié dans une source lue pendant la session** (PLAYBOOK, section Actualité) ; en cas de doute, l'astuce change.
 
