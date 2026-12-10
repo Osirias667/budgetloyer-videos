@@ -20,3 +20,5 @@ La rotation (Téléporteur → Coloc → Mamie Jo) repart de la dernière ligne.
 | 9 déc. 2026 (programmé le 8 déc.) | vidéo 2 · 18:00 (YouTube 16:00) | La Coloc | 5 | Le chauffage | videos/2026-12/budgetloyer_coloc_ep05.mp4 | series/coloc/ep05 |
 | 10 déc. 2026 (programmé le 9 déc.) | vidéo 1 · 10:00 | Les conseils de Mamie Jo | 5 | Ton dossier de location | videos/2026-12/budgetloyer_mamiejo_ep05.mp4 | series/mamie-jo/ep05 |
 | 10 déc. 2026 (programmé le 9 déc.) | vidéo 2 · 18:00 (YouTube 16:00) | Le Téléporteur à loyer | 6 | Le cloneur de caution | videos/2026-12/budgetloyer_teleporteur_ep06.mp4 | series/teleporteur/ep06 |
+| 11 déc. 2026 (programmé le 10 déc.) | vidéo 1 · 10:00 | La Coloc | 6 | Le Secret Santa | videos/2026-12/budgetloyer_coloc_ep06.mp4 | series/coloc/ep06 |
+| 11 déc. 2026 (programmé le 10 déc.) | vidéo 2 · 18:00 (YouTube 16:00) | Les conseils de Mamie Jo | 6 | Ton colis de Noël | videos/2026-12/budgetloyer_mamiejo_ep06.mp4 | series/mamie-jo/ep06 |
