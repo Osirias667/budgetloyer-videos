@@ -1,6 +1,6 @@
 # Registre des épisodes de séries
 
-La rotation (Téléporteur → Coloc → Mamie Jo) repart de la dernière ligne. Une ligne par épisode publié ou programmé.
+La rotation (Téléporteur → Coloc → Mamie Jo → BudgetLoyer en 30 s depuis le 14 déc. 2026) repart de la dernière ligne. Une ligne par épisode publié ou programmé.
 
 | Date de publication | Créneau | Série | N° | Titre | Fichier | Dossier source |
 |---|---|---|---|---|---|---|
@@ -28,3 +28,5 @@ La rotation (Téléporteur → Coloc → Mamie Jo) repart de la dernière ligne.
 | 13 déc. 2026 (programmé le 12 déc.) | vidéo 2 · 18:00 (YouTube 16:00) | Le Téléporteur à loyer | 8 | Le réveillon téléporté | videos/2026-12/budgetloyer_teleporteur_ep08.mp4 | series/teleporteur/ep08 |
 | 14 déc. 2026 (programmé le 13 déc.) | vidéo 1 · 10:00 | La Coloc | 8 | Studio ou coloc ? | videos/2026-12/budgetloyer_coloc_ep08.mp4 | series/coloc/ep08 |
 | 14 déc. 2026 (programmé le 13 déc.) | vidéo 2 · 18:00 (YouTube 16:00) | Les conseils de Mamie Jo | 8 | Ta première paie : les 3 enveloppes | videos/2026-12/budgetloyer_mamiejo_ep08.mp4 | series/mamie-jo/ep08 |
+| 15 déc. 2026 (programmé le 14 déc.) | vidéo 1 · Instagram 10:48, YouTube 11:19, TikTok @budgetloyer 11:35 | BudgetLoyer en 30 s | 1 | Le 15, déjà à sec ? (repère du jour jusqu'à la paie) | videos/2026-12/budgetloyer_30s_ep01.mp4 | series/budgetloyer/ep01 |
+| 15 déc. 2026 (programmé le 14 déc.) | vidéo 2 · YouTube 19:21, Instagram 20:01, TikTok @budgetloyer 20:17 | Le Téléporteur à loyer | 9 | Le billet de Noël | videos/2026-12/budgetloyer_teleporteur_ep09.mp4 | series/teleporteur/ep09 |
