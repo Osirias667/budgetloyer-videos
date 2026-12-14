@@ -10,6 +10,13 @@ Depuis le 3 décembre 2026, **les 2 vidéos du jour sont des épisodes de série
 
 Format commun : vertical 1080x1920, 24 fps (fréquence des styles), 30 à 45 s, voix ElevenLabs (`eleven_v4`), sous-titres incrustés, musique et bruitages créés en code. BudgetLoyer.com arrive comme la chute de l'épisode, jamais comme le sujet.
 
+## Comptes TikTok par série (décision du propriétaire, 14 déc. 2026)
+Chaque série aura son propre compte TikTok (Mamie Jo d'abord, puis Téléporteur et Coloc), en cours de création et pas encore relié à Metricool : tant que ce n'est pas fait, rien ne change dans la publication. Ces comptes sont des **comptes personnels de pur divertissement**, pas des comptes de marque :
+- **Version TikTok sans marque** : pour ces comptes, chaque épisode est rendu dans une version sans scène BudgetLoyer, sans écran ni appli BudgetLoyer, sans réplique qui cite BudgetLoyer ou BudgetLoyer.com, et sans carte de fin de marque. L'épisode se termine sur sa chute ou sa question finale. L'astuce de Mamie Jo reste complète, simplement sans l'appli. Les anciens épisodes republiés sur ces comptes sont re-rendus depuis leur source archivée dans `series/` en version sans marque, jamais publiés tels quels.
+- **Descriptions TikTok** : pas de lien, pas de « lien en bio », pas de nom de marque, pas de hashtag de marque ; seulement la série, l'épisode, la blague et la question.
+- Instagram, YouTube et l'ancien compte TikTok @budgetloyer gardent la version avec BudgetLoyer.
+- Le renvoi vers le site sera traité plus tard, sur décision du propriétaire uniquement.
+
 ## Rotation
 Ordre fixe : Téléporteur → Coloc → Mamie Jo → Téléporteur → … La vidéo 1 du jour (10:00) est la série qui suit le dernier épisode publié dans `series/episodes.md`, la vidéo 2 (18:00 / 16:00) celle d'après. Les 3 séries reviennent donc tous les 1,5 jour.
 
