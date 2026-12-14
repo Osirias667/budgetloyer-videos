@@ -1,19 +1,21 @@
 # Bible des séries BudgetLoyer (décision du propriétaire, 2 déc. 2026)
 
-Depuis le 3 décembre 2026, **les 2 vidéos du jour sont des épisodes de séries**. Il y a 3 séries, et pas plus (consigne du propriétaire : « 3 séries max »). Version partagée et commentable : https://claude.ai/artifact/9shVdJWtzVs59DZJb1H9wq
+Depuis le 3 décembre 2026, **les 2 vidéos du jour sont des épisodes de séries**. Il y a 4 séries depuis le 14 déc. 2026 (décision du propriétaire) : 3 séries de divertissement et 1 série 100 % BudgetLoyer. Version partagée et commentable : https://claude.ai/artifact/9shVdJWtzVs59DZJb1H9wq
 
 | Série | Style (bibliothèque Lemo-Opuscar) | Rôle | Personnages |
 |---|---|---|---|
 | Le Téléporteur à loyer | `scifi-toon` (Sci-Fi Sitcom Toon) | Faire rire | Gary, Vask |
 | La Coloc | `hd-2d` (diorama éclairé, depuis l'ép. 2 ; ép. 1 en `cel-anime-80s`) | Être partagée (« c'est nous ») | Inès, Bastien, Momo |
 | Les conseils de Mamie Jo | `midcentury-toon` (cartoon années 50, film pédagogique) | Être enregistrée (astuce utile) | Mamie Jo |
+| BudgetLoyer en 30 s | Remotion `bl2` (DA cartoon premium 2.5D de la marque) | Faire découvrir l'appli | P1 + narrateur |
 
-Format commun : vertical 1080x1920, 24 fps (fréquence des styles), 30 à 45 s, voix ElevenLabs (`eleven_v4`), sous-titres incrustés, musique et bruitages créés en code. BudgetLoyer.com arrive comme la chute de l'épisode, jamais comme le sujet.
+Format commun : vertical 1080x1920, 24 fps (fréquence des styles), 30 à 45 s, voix ElevenLabs (`eleven_v4`), sous-titres incrustés, musique et bruitages créés en code. Dans les 3 séries de divertissement, BudgetLoyer.com arrive comme la chute de l'épisode, jamais comme le sujet ; dans « BudgetLoyer en 30 s », l'appli EST le sujet.
 
 ## Comptes TikTok par série (décision du propriétaire, 14 déc. 2026)
 Chaque série a ou aura son propre compte TikTok. État au 14 déc. 2026 :
 - **Mamie Jo** : compte @MamieJoTeConseille, marque Metricool « Mamie Jo » (blogId **8884300**), connecté. Rattrapage programmé : versions sans marque des ép. 1 à 8 (`videos/tiktok-mamiejo/`), 2 par jour du 15 au 18 déc. 2026. À partir de l'ép. 9, la version TikTok de Mamie Jo part sur ce compte et **plus sur l'ancien compte @budgetloyer**.
-- **Téléporteur** et **Coloc** : comptes pas encore créés ni reliés ; tant que ce n'est pas fait, leur publication TikTok ne change pas (ancien compte @budgetloyer, version avec marque).
+- **BudgetLoyer en 30 s** : TikTok @budgetloyer (marque Metricool BudgetLoyer, blogId 7967267), comme Instagram et YouTube. C'est le compte de la marque.
+- **Téléporteur** et **Coloc** : comptes pas encore créés ni reliés ; tant que ce n'est pas fait, leur publication TikTok ne change pas (compte @budgetloyer, version avec marque). Le propriétaire dira quand leurs comptes existent.
 Version sans marque de Mamie Jo : `python3 outils/tiktok_sans_marque.py series/mamie-jo/epNN <vidéo finale avec marque> videos/tiktok-mamiejo/mamiejo_epNN_tiktok.mp4` (retire la scène `brand` et la pastille de fin ; garder les noms de scènes `brand` et `end` et la pastille `if (b > 0) {` dans les nouveaux épisodes pour que l'outil fonctionne). Ces comptes sont des **comptes personnels de pur divertissement**, pas des comptes de marque :
 - **Version TikTok sans marque** : pour ces comptes, chaque épisode est rendu dans une version sans scène BudgetLoyer, sans écran ni appli BudgetLoyer, sans réplique qui cite BudgetLoyer ou BudgetLoyer.com, et sans carte de fin de marque. L'épisode se termine sur sa chute ou sa question finale. L'astuce de Mamie Jo reste complète, simplement sans l'appli. Les anciens épisodes republiés sur ces comptes sont re-rendus depuis leur source archivée dans `series/` en version sans marque, jamais publiés tels quels.
 - **Descriptions TikTok** : pas de lien, pas de « lien en bio », pas de nom de marque, pas de hashtag de marque ; seulement la série, l'épisode, la blague et la question.
@@ -21,7 +23,7 @@ Version sans marque de Mamie Jo : `python3 outils/tiktok_sans_marque.py series/m
 - Le renvoi vers le site sera traité plus tard, sur décision du propriétaire uniquement.
 
 ## Rotation
-Ordre fixe : Téléporteur → Coloc → Mamie Jo → Téléporteur → … La vidéo 1 du jour (10:00) est la série qui suit le dernier épisode publié dans `series/episodes.md`, la vidéo 2 (18:00 / 16:00) celle d'après. Les 3 séries reviennent donc tous les 1,5 jour.
+Ordre fixe depuis le 14 déc. 2026 : Téléporteur → Coloc → Mamie Jo → BudgetLoyer en 30 s → Téléporteur → … La vidéo 1 du jour est la série qui suit le dernier épisode publié dans `series/episodes.md`, la vidéo 2 celle d'après. Les 4 séries reviennent donc tous les 2 jours. Heures : voir la tâche planifiée (heures tirées au hasard, variables d'un jour à l'autre).
 
 ## Série 1 · Le Téléporteur à loyer
 Gary invente une machine absurde pour échapper à un problème d'argent ; Vask, blasé, le ramène à BudgetLoyer. Épisode 1 : `series/teleporteur/ep01/` (code complet, voix, mixage) = **modèle de toutes les suites** (mêmes personnages, appartement, portail, sous-titres, musique).
@@ -32,6 +34,7 @@ Gary invente une machine absurde pour échapper à un problème d'argent ; Vask,
 | Vask | Coloc blasé en peignoir, paupières lourdes, une phrase qui tue | Léon `5hs4q0PzlPQREPpq7uQ9` |
 
 Formule (30–35 s) : Gary dévoile la machine → Vask pose une question à plat → un autre monde absurde lié au problème (nouvelle « dimension » avec son étiquette de terminal et sa palette) → la facture ou l'échec → un silence → Vask sort BudgetLoyer. Ton sec, pauses gênées, une blague par plan, jamais de leçon.
+**Réplique BudgetLoyer de Vask à l'indicatif présent (décision du propriétaire, 14 déc. 2026).** Quand Vask propose l'alternative BudgetLoyer, il l'affirme au présent de l'indicatif, comme une évidence : « Ou alors… on se fixe un repère Réveillon. Sur BudgetLoyer.com. », « Ou alors… on regarde ce qu'il nous reste ce mois. » Plus jamais la tournure hypothétique à l'imparfait ou au conditionnel (« on faisait », « on regardait », « on se fixait », « on pourrait »), ni le subjonctif.
 
 Idées : la machine à caution (Gary clone la caution… le propriétaire aussi) ; le rétrécisseur (rétrécir l'appart pour payer moins au m²) ; le voyage dans le temps (louer au prix de 1995… avec le salaire de 1995) ; le robot négociateur (il finit par augmenter son propre loyer).
 
@@ -45,7 +48,9 @@ Trois colocs au rapport à l'argent opposé ; chaque épisode se résout quand q
 | Bastien | Radin méthodique, divise tout au centime | David (ivoirien) `qGwq3bbZd3aOEpsBcuc6` |
 | Momo | Procrastinateur, « je verrai demain », toujours sur le canapé | Félix (québécois) `RBhYSNMNu6b2CGZ9Fn1M` |
 
-Décor fixe : le salon de la coloc, le soir, lumières de la ville. Formule (30–40 s) : situation qu'on reconnaît → chacun réagit selon son caractère → ça dégénère → un chiffre tombe → BudgetLoyer remet tout le monde d'accord → dernière réplique de Momo. Sitcom bienveillante : personne n'est le méchant. Expressions régionales légères permises (une par réplique au plus, jamais une caricature).
+Décor fixe : le salon de la coloc, le soir, lumières de la ville. Formule (30–40 s) : situation qu'on reconnaît → chacun réagit selon son caractère → ça dégénère → un chiffre tombe → BudgetLoyer remet tout le monde d'accord → dernière réplique de Momo. Sitcom entre potes : personne n'est le méchant, mais ça se tacle.
+**Tacles et préjugés (décision du propriétaire, 14 déc. 2026).** Les colocs se chambrent beaucoup plus, sans hésiter à jouer sur les clichés d'origine et de genre, comme des potes qui se connaissent par cœur : Bastien (accent ivoirien) et Momo (accent québécois) se renvoient les clichés de leur pays d'origine ou des Français (« les Français râlent », « au Québec il fait -40 et vous sortez en t-shirt », la famille qui appelle tous les jours, la bouffe, le retard, le froid…), et les clichés de genre fusent dans les deux sens (« les mecs voient pas la vaisselle », « les filles ont 14 crèmes dans la salle de bain »). Une à trois vannes de ce type par épisode, puis l'histoire d'argent reprend.
+Règles pour que ça reste drôle et publiable : les vannes sont réciproques (chacun tacle et se fait tacler, Inès comprise) et chacun se moque aussi de lui-même ; on se moque d'habitudes et de clichés culturels, jamais de la couleur de peau, de la religion, de l'intelligence ou de la valeur d'un groupe ; pas d'insulte, pas de mot raciste ou sexiste, pas de cliché lié à la pauvreté ou à la délinquance ; la scène finit toujours entre potes. Les accents restent ceux des voix, sans imitation forcée.
 
 Idées : la facture d'électricité (Bastien veut payer au prorata des prises) ; le 30 du mois (12 € pour 9 jours) ; le loyer augmente (Momo l'apprend avec trois mois de retard) ; qui a mangé le fromage à 7 € ; le nouveau coloc (payer selon la taille des chambres).
 
@@ -65,3 +70,10 @@ Une mamie trash et vacharde explique une astuce budget par épisode, en 3 étape
 Formule (35–45 s) : phrase choc → 3 étapes numérotées (médaillons, flèches courbes, une image chacune) → le chiffre à retenir → « et pour le calcul, y a BudgetLoyer ». Le corps de Mamie Jo reste fixe, seuls mains, yeux et bouche bougent. **Chaque chiffre ou règle est vérifié dans une source lue pendant la session** (PLAYBOOK, section Actualité) ; en cas de doute, l'astuce change.
 
 Idées : la règle du tiers ; les 3 enveloppes (besoins, envies, épargne) ; vérifier ses APL avant de signer ; l'état des lieux en photos pour récupérer sa caution ; la chasse aux abonnements fantômes.
+
+## Série 4 · BudgetLoyer en 30 s (décision du propriétaire, 14 déc. 2026)
+Série 100 % BudgetLoyer, publiée sur Instagram, YouTube et le TikTok @budgetloyer (marque Metricool BudgetLoyer, blogId 7967267). Une fonctionnalité réelle par épisode, montrée dans une situation qu'on reconnaît. Seules les fonctionnalités de la section « Fonctionnalités citables » du PLAYBOOK, sans exagération (pas de « synchronisation bancaire », d'« automatique », de « temps réel », ni d'économies chiffrées promises).
+- Style : Remotion `bl2` (DA « cartoon premium 2.5D » de la marque, voir PLAYBOOK, Direction artistique), avec P1 dans le rôle de l'utilisateur et l'interface BudgetLoyer reconstruite en motion design (palette et logo de la marque ; pas de fausse capture d'écran présentée comme réelle). Voix : `narrateur` de `voix.py` (ElevenLabs `Pu9MMuPx0BqjFaVxHf8W`), P1 peut parler (Julien).
+- Formule (25–35 s) : le problème en une image dès l'image 1 (« Ta paie tombe le 28 et t'es à sec le 15 ? ») → la fonctionnalité en 3 gestes à l'écran → le résultat concret → appel à l'action court (« Essai gratuit 7 jours, lien en bio »). Ici l'appel à l'action est à chaque épisode. Prix : revérifier sur budgetloyer.com/pricing avant de citer un tarif.
+- Titre à l'écran : « BudgetLoyer en 30 s · ép. N ». Le premier épisode construit le modèle et l'archive dans `series/budgetloyer/ep01/`.
+- Idées : « Il te reste ce mois » ; le repère quotidien jusqu'à la paie ; les repères par catégorie ; l'alerte avant le découvert ; le mode Foyer avec la coloc ou le couple ; l'objectif d'épargne ; la saisie d'une dépense en 5 secondes ; le bilan mensuel.
