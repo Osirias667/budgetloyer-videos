@@ -40,12 +40,17 @@ Décor fixe : le salon de la coloc, le soir, lumières de la ville. Formule (30�
 Idées : la facture d'électricité (Bastien veut payer au prorata des prises) ; le 30 du mois (12 € pour 9 jours) ; le loyer augmente (Momo l'apprend avec trois mois de retard) ; qui a mangé le fromage à 7 € ; le nouveau coloc (payer selon la taille des chambres).
 
 ## Série 3 · Les conseils de Mamie Jo
-Une mamie malicieuse explique une astuce budget par épisode, en 3 étapes numérotées, comme un film pédagogique des années 50.
+Une mamie trash et vacharde explique une astuce budget par épisode, en 3 étapes numérotées, comme un film pédagogique des années 50.
+
+**Nouveau caractère (décision du propriétaire, 14 déc. 2026, à appliquer dès le prochain épisode).** Mamie Jo devient franchement trash : elle juge sans pitié les dépenses de la jeune génération, avec une mauvaise foi totale, des piques méchantes et des comparaisons absurdes avec « son temps ». Le propriétaire accepte que ce soit déplacé ou limite : on assume le politiquement incorrect, les vannes qui piquent et le ton cash (« t'es pas fauché, t'es juste bête avec tes sous »), sans gros mots appuyés. Léo est sa victime préférée : elle le démonte, puis lui donne quand même la vraie astuce, juste et vérifiée.
+- Ressort comique : les préjugés de génération (« les jeunes d'aujourd'hui », Uber Eats, café à 6 €, abonnements empilés, paiement en 4 fois, « je mérite ce petit plaisir », trottinette, avocat-toast, influenceurs, burn-out du lundi…), la nostalgie de mauvaise foi (« de mon temps on avait pas de découvert, on avait faim ») et son propre âge (elle se moque aussi d'elle-même).
+- Ligne à ne pas franchir, même pour rire : aucun cliché sur l'origine, la religion, la couleur de peau, le genre, l'orientation, le handicap ou le physique d'un groupe ; pas de moquerie des gens réellement pauvres ou en difficulté (elle se moque des choix de dépense, pas de la précarité) ; pas d'insulte ni de vulgarité lourde. Ces vidéos seraient signalées, freinées par les plateformes et porteraient l'image de BudgetLoyer.
+- L'astuce, les chiffres et les sources ne changent pas : seul le ton devient trash, le fond reste exact.
 
 | Personnage | Caractère | Voix ElevenLabs (voice_id) |
 |---|---|---|
-| Mamie Jo | Franche, pince-sans-rire, « de mon temps… », taquine sans faire la morale | Grandma Clo `EMuO6fFLrXKOryHzij6K` (même voix que la Mamie déjà connue du compte) |
-| Léo (depuis l'ép. 5, test 74) | Petit-fils, sweat vert sauge, inquiet puis rassuré ; pose la question de l'épisode | Julien `papd083UqIoSWdSkh3fG` |
+| Mamie Jo | Trash, vacharde, de mauvaise foi, « de mon temps… » ; juge sans pitié les dépenses des jeunes puis donne la vraie astuce (depuis le 14 déc. 2026, voir ci-dessus) | Grandma Clo `EMuO6fFLrXKOryHzij6K` (même voix que la Mamie déjà connue du compte) |
+| Léo (depuis l'ép. 5, test 74) | Petit-fils, sweat vert sauge ; avoue une dépense absurde ou pose la question de l'épisode, se fait démonter par Mamie Jo, puis repart avec l'astuce | Julien `papd083UqIoSWdSkh3fG` |
 
 Formule (35–45 s) : phrase choc → 3 étapes numérotées (médaillons, flèches courbes, une image chacune) → le chiffre à retenir → « et pour le calcul, y a BudgetLoyer ». Le corps de Mamie Jo reste fixe, seuls mains, yeux et bouche bougent. **Chaque chiffre ou règle est vérifié dans une source lue pendant la session** (PLAYBOOK, section Actualité) ; en cas de doute, l'astuce change.
 
