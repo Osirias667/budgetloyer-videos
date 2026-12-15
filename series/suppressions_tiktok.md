@@ -17,4 +17,17 @@ Vérifié le 14 déc. 2026 au soir (getScheduledPosts, marque Mamie Jo 8884300) 
 
 Ép. 8 (Ta première paie) : le post TikTok @budgetloyer du 14 déc. 18:00 (id 467944223) est resté en brouillon (`draft: true`, statut en attente) : rien n'est publié sur @budgetloyer, donc rien à supprimer.
 
+Vérifié le 15 déc. 2026 au soir (getScheduledPosts, marque Coloc de choc 8918405) : les ép. 1 à 8 de La Coloc sont **réellement publiés** sur @coloc.de.choc29 (statut PUBLISHED). Leurs anciennes versions sur @budgetloyer deviennent supprimables :
+
+| Série | Ép. | Publication d'origine sur @budgetloyer | Version sur @coloc.de.choc29 |
+|---|---|---|---|
+| La Coloc | 1 · La facture d'élec | 3 déc. 2026, 18:00 | 15 déc. 11:13 (vidéo 7719471877088873761) |
+| La Coloc | 2 · Le sapin | 5 déc. 2026, 10:00 | 15 déc. 11:28 (vidéo 7719475746967686439) |
+| La Coloc | 3 · Le comté | 6 déc. 2026, 18:00 | 15 déc. 11:43 (vidéo 7719479545815911713) |
+| La Coloc | 4 · Le repas de Noël | 8 déc. 2026, 10:00 | 15 déc. 11:58 (vidéo 7719483443872025895) |
+| La Coloc | 5 · Le chauffage | 9 déc. 2026, 18:00 | 15 déc. 12:13 (vidéo 7719487319937436961) |
+| La Coloc | 6 · Le Secret Santa | 11 déc. 2026, 10:00 | 15 déc. 12:28 (vidéo 7719491159982181671) |
+| La Coloc | 7 · Les étrennes du gardien | 12 déc. 2026, 18:00 | 15 déc. 12:43 (vidéo 7719495034206293287) |
+| La Coloc | 8 · Studio ou coloc ? | 14 déc. 2026, 10:00 | 15 déc. 12:58 (vidéo 7719498908950416673) |
+
 ## Supprimé

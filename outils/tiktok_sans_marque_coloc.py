@@ -3,7 +3,7 @@ Usage : python3 outils/tiktok_sans_marque_coloc.py <dossier source de l'épisode
 Lit story.js (SHOTS, T.app, T.end, VO) : retire le plan qui contient la carte BudgetLoyer (T.app) et la carte de fin (à partir de T.end),
 par coupes vidéo + audio (fondus de 30 ms). Refuse si une réplique gardée cite encore BudgetLoyer.
 Règle de fabrication pour que l'outil marche : dans chaque épisode, BudgetLoyer (carte + réplique) tient dans UN seul plan, et la réplique suivante doit rester compréhensible sans lui."""
-import re, sys, subprocess
+import re, sys, subprocess, math
 FPS = 24
 def main(epdir, src, out):
     s = open(f'{epdir}/story.js', encoding='utf-8').read()
@@ -18,7 +18,7 @@ def main(epdir, src, out):
     segs = [(0, brand[1]), (brand[2], end)]
     fc = []
     for i, (a, b) in enumerate(segs):
-        fa, fb = round(a * FPS), round(b * FPS)
+        fa, fb = math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6)  # première image dont t >= a : aucun reste du plan retiré
         fc.append(f"[0:v]trim=start_frame={fa}:end_frame={fb},setpts=PTS-STARTPTS[v{i}]")
         d = (fb - fa) / FPS
         fc.append(f"[0:a]atrim={fa/FPS}:{fb/FPS},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={d-0.03}:d=0.03[a{i}]")
