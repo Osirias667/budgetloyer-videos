@@ -29,6 +29,7 @@ Chaque soir, la tâche quotidienne propose dans son compte rendu 1 ou 2 commenta
 - Toujours dans la voix et le caractère du personnage (Mamie Jo trash, tacles de La Coloc avec leurs règles), assumé comme un personnage, jamais déguisé en spectateur ni en faux avis.
 - Occasionnel : 1 ou 2 propositions par jour au maximum, seulement pour les vidéos qui s'y prêtent vraiment ; jamais de commentaire de @budgetloyer ni d'éloge de BudgetLoyer.
 - Format dans le compte rendu : compte qui commente → vidéo visée (série, épisode, compte) → texte du commentaire (moins de 150 caractères).
+- Écriture (consigne du propriétaire, 15 déc. 2026) : aucun émoji et aucune ponctuation dans le texte du commentaire (ni point, ni virgule, ni point d'interrogation ou d'exclamation, ni points de suspension, ni guillemets), comme un vrai commentaire tapé vite ; les apostrophes des mots (j'ai, c'est) restent.
 
 ## Rotation
 Ordre fixe depuis le 14 déc. 2026 : Téléporteur → Coloc → Mamie Jo → BudgetLoyer en 30 s → Téléporteur → … La vidéo 1 du jour est la série qui suit le dernier épisode publié dans `series/episodes.md`, la vidéo 2 celle d'après. Les 4 séries reviennent donc tous les 2 jours. Heures : voir la tâche planifiée (heures tirées au hasard, variables d'un jour à l'autre).
