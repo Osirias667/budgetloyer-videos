@@ -24,6 +24,12 @@ Version sans marque de Mamie Jo : `python3 outils/tiktok_sans_marque.py series/m
 - Le renvoi vers le site sera traité plus tard, sur décision du propriétaire uniquement.
 - **Suppression des anciennes publications (autorisation du propriétaire, 14 déc. 2026).** Une vidéo de Mamie Jo, de La Coloc ou du Téléporteur publiée sur le TikTok @budgetloyer peut être supprimée de @budgetloyer UNIQUEMENT une fois que le même épisode est réellement publié (et plus seulement programmé) sur le compte TikTok de sa série. Rien d'autre ne se supprime (ni Instagram, ni YouTube, ni la série BudgetLoyer en 30 s, ni aucun fichier). Metricool ne peut pas supprimer une vidéo TikTok déjà publiée : la tâche quotidienne liste dans son compte rendu les épisodes devenus supprimables sur @budgetloyer (série, épisode, date de publication d'origine), et la suppression se fait dans l'appli TikTok, par le propriétaire ou par Claude dans son navigateur s'il le demande. Tenir la liste à jour dans `series/suppressions_tiktok.md` (à supprimer / supprimé).
 
+## Crossovers en commentaires (décision du propriétaire, 15 déc. 2026)
+Chaque soir, la tâche quotidienne propose dans son compte rendu 1 ou 2 commentaires « crossover » à poster À LA MAIN par le propriétaire, quand il veut (jamais automatiquement, jamais par navigateur ni par API) : un personnage d'une série commente, depuis le compte TikTok de sa série, une vidéo récente (déjà en ligne) d'une AUTRE série. Exemple : Mamie Jo tacle Momo sous un épisode de La Coloc, Bastien corrige un calcul de Mamie Jo.
+- Toujours dans la voix et le caractère du personnage (Mamie Jo trash, tacles de La Coloc avec leurs règles), assumé comme un personnage, jamais déguisé en spectateur ni en faux avis.
+- Occasionnel : 1 ou 2 propositions par jour au maximum, seulement pour les vidéos qui s'y prêtent vraiment ; jamais de commentaire de @budgetloyer ni d'éloge de BudgetLoyer.
+- Format dans le compte rendu : compte qui commente → vidéo visée (série, épisode, compte) → texte du commentaire (moins de 150 caractères).
+
 ## Rotation
 Ordre fixe depuis le 14 déc. 2026 : Téléporteur → Coloc → Mamie Jo → BudgetLoyer en 30 s → Téléporteur → … La vidéo 1 du jour est la série qui suit le dernier épisode publié dans `series/episodes.md`, la vidéo 2 celle d'après. Les 4 séries reviennent donc tous les 2 jours. Heures : voir la tâche planifiée (heures tirées au hasard, variables d'un jour à l'autre).
 
