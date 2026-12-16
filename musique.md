@@ -72,3 +72,4 @@ Le moteur est `musique.py` (classe `Track`). La règle audio douce du PLAYBOOK s
 | 2026-12-01 | Les fantômes de Noël · Noël en 4 fois | suspense + marche_turque | D | 98 | 6861 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-12-02 | L'assistant cadeaux | jeu_tele + frere_jacques | Bb | 110 | 1003 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-12-02 | La carte de Mamie · 20 ans plus tard | pop_piano | C | 107 | 9786 | v3.1 (sf2 + voix) | à mesurer |
+| 2026-12-17 | BudgetLoyer en 30 s ép. 2 (cadeaux) | pizzicato + vive_le_vent | Bb | 116 | 1712 | v3.1 (sf2 + voix) | à mesurer |

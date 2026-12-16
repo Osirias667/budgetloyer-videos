@@ -30,4 +30,6 @@ Vérifié le 15 déc. 2026 au soir (getScheduledPosts, marque Coloc de choc 8918
 | La Coloc | 7 · Les étrennes du gardien | 12 déc. 2026, 18:00 | 15 déc. 12:43 (vidéo 7719495034206293287) |
 | La Coloc | 8 · Studio ou coloc ? | 14 déc. 2026, 10:00 | 15 déc. 12:58 (vidéo 7719498908950416673) |
 
+Vérifié le 16 déc. 2026 au soir : aucun nouvel épisode supprimable. L'ép. 9 de La Coloc (16 déc. 09:05) et l'ép. 9 de Mamie Jo (16 déc. 17:52) sont publiés seulement sur le compte de leur série, jamais sur @budgetloyer. Le Téléporteur n'a pas encore de compte. La liste ci-dessus (15 vidéos) reste à supprimer par le propriétaire.
+
 ## Supprimé

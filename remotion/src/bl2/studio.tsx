@@ -212,8 +212,8 @@ export const Big: React.FC<{children: React.ReactNode; y: number; size?: number;
       <div style={{display: 'inline-block', position: 'relative', fontFamily: DISPLAY, fontWeight: 800, fontSize: size,
         lineHeight: 1, color: col, textShadow: extrude(shade(col), 9, 2.6)}}>
         {children}
-        <span style={{position: 'absolute', inset: 0, background: `linear-gradient(100deg, transparent ${sweep - 12}%,
-          rgba(255,255,255,0.75) ${sweep}%, transparent ${sweep + 12}%)`, WebkitBackgroundClip: 'text', color: 'transparent',
+        <span style={{position: 'absolute', inset: 0, backgroundImage: `linear-gradient(100deg, transparent ${sweep - 12}%,
+          rgba(255,255,255,0.75) ${sweep}%, transparent ${sweep + 12}%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
           textShadow: 'none'}}>{children}</span>
       </div>
       {sub ? <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: size * 0.24, color: C.yel, marginTop: 8,
