@@ -32,6 +32,20 @@ Vérifié le 15 déc. 2026 au soir (getScheduledPosts, marque Coloc de choc 8918
 
 Vérifié le 16 déc. 2026 au soir : aucun nouvel épisode supprimable. L'ép. 9 de La Coloc (16 déc. 09:05) et l'ép. 9 de Mamie Jo (16 déc. 17:52) sont publiés seulement sur le compte de leur série, jamais sur @budgetloyer. Le Téléporteur n'a pas encore de compte. La liste ci-dessus (15 vidéos) reste à supprimer par le propriétaire.
 
-- Téléporteur ép. 1 à 9 : programmés sur @vaskgary le 17 déc. 2026 (09:02 → 11:02) ; supprimables sur @budgetloyer une fois en ligne (l'ép. 10 n'a jamais été publié sur @budgetloyer).
+Vérifié le 17 déc. 2026 au soir (getScheduledPosts, marque Vask & Gary 8985845) : les ép. 1 à 10 du Téléporteur sont **réellement publiés** sur @vaskgary (statut PUBLISHED). Les anciennes versions des ép. 1 à 9 sur @budgetloyer deviennent supprimables (l'ép. 10 n'y a jamais été publié, son post est resté en brouillon) :
+
+| Série | Ép. | Publication d'origine sur @budgetloyer | Version sur @vaskgary |
+|---|---|---|---|
+| Le Téléporteur à loyer | 1 · Le téléporteur à loyer | 3 déc. 2026, 10:00 | 17 déc. 09:02 (vidéo 7720181420064345366) |
+| Le Téléporteur à loyer | 2 · Le duplicateur de cadeaux | 4 déc. 2026, 18:00 | 17 déc. 09:17 (vidéo 7720184168356859158) |
+| Le Téléporteur à loyer | 3 · Le rétrécisseur | 6 déc. 2026, 13:00 | 17 déc. 09:32 (vidéo 7720188034087652630) |
+| Le Téléporteur à loyer | 4 · L'avance rapide | 7 déc. 2026, 18:00 | 17 déc. 09:47 (vidéo 7720191918562381078) |
+| Le Téléporteur à loyer | 5 · Le robot négociateur | 9 déc. 2026, 10:00 | 17 déc. 10:02 (vidéo 7720197208854842646) |
+| Le Téléporteur à loyer | 6 · Le cloneur de caution | 10 déc. 2026, 18:00 | 17 déc. 10:17 (vidéo 7720199621309631766) |
+| Le Téléporteur à loyer | 7 · Retour en 2016 | 12 déc. 2026, 10:00 | 17 déc. 10:32 (vidéo 7720203480199171350) |
+| Le Téléporteur à loyer | 8 · Le réveillon téléporté | 13 déc. 2026, 18:00 | 17 déc. 10:47 (vidéo 7720207361704480022) |
+| Le Téléporteur à loyer | 9 · Le billet de Noël | 15 déc. 2026, 20:17 | 17 déc. 11:02 (vidéo 7720212343933668630) |
+
+Total à supprimer par le propriétaire au 17 déc. : 24 vidéos (Mamie Jo 7, La Coloc 8, Téléporteur 9).
 
 ## Supprimé

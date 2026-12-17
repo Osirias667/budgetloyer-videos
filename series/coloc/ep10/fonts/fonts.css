@@ -1,0 +1,4 @@
+@font-face { font-family: 'Cinzel'; font-weight: 400 900; font-display: block; src: url(cinzel.ttf) format('truetype'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 700; font-display: block; src: url(corm.ttf) format('truetype'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; font-display: block; src: url(corm-i.ttf) format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-display: block; src: url(inter.ttf) format('truetype'); }
