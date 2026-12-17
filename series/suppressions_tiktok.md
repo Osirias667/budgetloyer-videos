@@ -32,4 +32,6 @@ Vérifié le 15 déc. 2026 au soir (getScheduledPosts, marque Coloc de choc 8918
 
 Vérifié le 16 déc. 2026 au soir : aucun nouvel épisode supprimable. L'ép. 9 de La Coloc (16 déc. 09:05) et l'ép. 9 de Mamie Jo (16 déc. 17:52) sont publiés seulement sur le compte de leur série, jamais sur @budgetloyer. Le Téléporteur n'a pas encore de compte. La liste ci-dessus (15 vidéos) reste à supprimer par le propriétaire.
 
+- Téléporteur ép. 1 à 9 : programmés sur @vaskgary le 17 déc. 2026 (09:02 → 11:02) ; supprimables sur @budgetloyer une fois en ligne (l'ép. 10 n'a jamais été publié sur @budgetloyer).
+
 ## Supprimé
