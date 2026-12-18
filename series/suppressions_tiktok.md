@@ -48,4 +48,6 @@ Vérifié le 17 déc. 2026 au soir (getScheduledPosts, marque Vask & Gary 898584
 
 Total à supprimer par le propriétaire au 17 déc. : 24 vidéos (Mamie Jo 7, La Coloc 8, Téléporteur 9).
 
+Vérifié le 18 déc. 2026 au soir : aucun nouvel épisode supprimable. La Coloc ép. 10 (18 déc. 10:44) et Mamie Jo ép. 10 (18 déc. 16:50) sont publiés seulement sur le compte de leur série. Total inchangé : 24 vidéos à supprimer par le propriétaire.
+
 ## Supprimé
