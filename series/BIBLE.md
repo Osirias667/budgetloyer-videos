@@ -56,6 +56,7 @@ Trois colocs au rapport à l'argent opposé ; chaque épisode se résout quand q
 | Inès | Dépensière joyeuse, « c'est qu'une fois » | Philippine `Yx2a8qp2EqI9c5i8MzBo` |
 | Bastien | Radin méthodique, divise tout au centime | David (ivoirien) `qGwq3bbZd3aOEpsBcuc6` |
 | Momo | Procrastinateur, « je verrai demain », toujours sur le canapé | Félix (québécois) `RBhYSNMNu6b2CGZ9Fn1M` |
+| Hugo (figurant muet, depuis l'ép. 11, 20 déc. 2026) | Le mec d'Inès, blond en bleu, squatte et fait la vaisselle ; ne parle jamais | aucune voix |
 
 Décor fixe : le salon de la coloc, le soir, lumières de la ville. Formule (30–40 s) : situation qu'on reconnaît → chacun réagit selon son caractère → ça dégénère → un chiffre tombe → BudgetLoyer remet tout le monde d'accord → dernière réplique de Momo. Sitcom entre potes : personne n'est le méchant, mais ça se tacle.
 **Tacles et préjugés (décision du propriétaire, 14 déc. 2026).** Les colocs se chambrent beaucoup plus, sans hésiter à jouer sur les clichés d'origine et de genre, comme des potes qui se connaissent par cœur : Bastien (accent ivoirien) et Momo (accent québécois) se renvoient les clichés de leur pays d'origine ou des Français (« les Français râlent », « au Québec il fait -40 et vous sortez en t-shirt », la famille qui appelle tous les jours, la bouffe, le retard, le froid…), et les clichés de genre fusent dans les deux sens (« les mecs voient pas la vaisselle », « les filles ont 14 crèmes dans la salle de bain »). Une à trois vannes de ce type par épisode, puis l'histoire d'argent reprend.
