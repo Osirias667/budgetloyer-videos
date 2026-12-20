@@ -74,3 +74,4 @@ Le moteur est `musique.py` (classe `Track`). La règle audio douce du PLAYBOOK s
 | 2026-12-02 | La carte de Mamie · 20 ans plus tard | pop_piano | C | 107 | 9786 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-12-17 | BudgetLoyer en 30 s ép. 2 (cadeaux) | pizzicato + vive_le_vent | Bb | 116 | 1712 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-12-19 | BudgetLoyer en 30 s ép. 3 (l'enquête des 60 €) | swing | Eb | 138 | 7283 | v3.1 (sf2 + voix) | à mesurer |
+| 2026-12-21 | BudgetLoyer en 30 s ép. 4 (Monsieur Découvert s'invite) | suspense + roi_montagne | E | 123 | 3374 | v3.1 (sf2 + voix) | à mesurer |
