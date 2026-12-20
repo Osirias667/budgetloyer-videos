@@ -454,7 +454,30 @@
 - **Crédits ElevenLabs : 2 528 avant cette session, 1 108 utilisés ce soir, 1 420 restants, renouvellement le 27 déc.** Cela couvre un soir, deux au plus en écrivant très court : prévoir des répliques réutilisées et le repli Kokoro à partir du 21 déc.
 - Programmation du 20 déc. : aucun post existant ce jour-là sur les quatre marques avant la session. Prochaine vidéo 1 (21 déc.) = BudgetLoyer en 30 s ép. 4, vidéo 2 = Téléporteur ép. 12. Heures : YouTube 09:55, TikTok 10:17, Instagram 10:48 ; Instagram 16:49, TikTok 17:18, YouTube 17:32.
 
+## Analyse du 20 décembre 2026 (dimanche soir, 14 derniers jours ; programmation du 21 déc.)
+- **TikTok (TKPO07 = vues)** :
+  - **Téléporteur ép. 11 = 170 vues, 3 j'aime à ~25 h sur @vaskgary** (0 ou 1 vue pour les ép. 1 à 10) → hypothèse 102 **validée sur TikTok** (> 100 vues). C'est le 3e compte sur 3 qui démarre avec le premier épisode publié seul, 2 à 3 jours après la rafale d'ouverture (Mamie Jo ép. 9, Coloc ép. 10, Téléporteur ép. 11). Conclusion pratique : jamais de rafale, un épisode à la fois.
+  - Mamie Jo ép. 10 = 87 vues, 8 j'aime à ~53 h → hypothèse 100 **infirmée** (< 400). Ép. 9 : 576 vues, 18 j'aime. L'ép. 9 devait donc une partie de son résultat à autre chose que le ton (effet de premier lancement, ou panne de téléphone vécue par tous).
+  - La Coloc ép. 10 = 167 vues, 8 j'aime, 1 commentaire à ~59 h : départ le premier jour, puis arrêt.
+  - @budgetloyer : 0 à 9 vues par vidéo, toujours.
+  - Coloc ép. 11 et Mamie Jo ép. 11 (20 déc.) : pas encore dans les stats.
+- **Instagram (vues / comptes / durée vue / part > 3 s)** :
+  - **Téléporteur ép. 11 à ~26 h : 282 / 252 / 16,5 s / 74,3 %** → meilleur départ de la série depuis l'ép. 8 et meilleure part > 3 s depuis l'ép. 3 ; hypothèse 102 : rétention tenue (> 15 s), portée (> 400) à juger le 21.
+  - La Coloc ép. 10 à ~59 h : 141 / 120 / 11,1 s / 45,9 % → hypothèse 99 **infirmée** sur Instagram.
+  - Mamie Jo ép. 10 à ~52 h : 153 / 136 / 13,1 s / 63,8 % → un peu au-dessus de sa médiane, durée vue la plus haute de la série (hors valeur aberrante de l'ép. 9).
+  - BudgetLoyer en 30 s ép. 3 à ~37 h : 124 / 116 / 7,1 s / 65,5 % → hypothèse 101 en voie d'être **infirmée** : l'enquête ne retient pas mieux que la démonstration.
+  - **Comparaison des séries (médiane des vues, épisodes de la fenêtre)** : Téléporteur 427 (9 ép.) > La Coloc 146 (8) > BudgetLoyer en 30 s 124 (3) > Mamie Jo 121 (8). Durée vue de BudgetLoyer en 30 s : 9,2 / 7,0 / 7,1 s, la plus basse des quatre. 0 partage sur les 28 Reels.
+- YouTube (données jusqu'au 17 déc.) : 0 à 17 vues par Short ; rien de nouveau.
+- Publication : les 6 posts du 20 déc. sont en ligne. Instagram refuse toujours le premier commentaire.
+- 5 dernières descriptions relues (20 déc. Mamie Jo ép. 11 et Coloc ép. 11, 19 déc. Téléporteur ép. 11 et BudgetLoyer ép. 3, 18 déc. Mamie Jo ép. 10) : format court tenu, CTA 2 sur 5 → 21 déc. : oui sur BudgetLoyer en 30 s (règle de la série), non sur le Téléporteur.
+- Veille formats (lue le 20 déc.) : virlo.ai/trending-on-tiktok-this-week/2026-11-30 (maj. 6 déc. 2026) : l'accroche « POV / mise en situation » a le meilleur taux de réussite (33,3 % de 53 490 vidéos), devant la question (26,7 %, la plus utilisée) et le « comment faire » (19,8 %). socialpilot.co (15 déc. 2026) : sketch à personnages récurrents, une phrase de mise en situation puis chute. virlo.ai/trends/2026-12 (19 déc.) : rien d'exploitable. Repris : BudgetLoyer en 30 s quitte le tutoriel pour une scène jouée (quelqu'un sonne à la porte).
+- Actu (lue le 20 déc., non utilisée) : economiematin.fr (1er déc. 2026), Ifop pour Dons Solidaires (2 055 personnes, 4-9 nov. 2026) : 53 % des parents renonceront à d'autres achats pour les cadeaux ; moneyvox.fr (1er déc. 2026), Cofidis / CSA : budget des fêtes 581 € en moyenne, 400 € en médiane.
+- Faits (lus le 20 déc.) : service-public.gouv.fr F36010 et F1047 (vérifiées le 24 juil. 2025) : « Le locataire doit d'abord obtenir l'accord écrit du propriétaire » ; sans accord, il peut être « condamné à verser au propriétaire le montant des sous-loyers perçus » ; loyer au m² de la sous-location plafonné à celui du locataire. budgetloyer.com/pricing non lisible : aucun prix cité.
+- **Crédits ElevenLabs : 1 340 avant cette session, 644 utilisés, 696 restants, renouvellement le 27 déc.** Un soir au plus, très court. À partir du 21-22 déc. : répliques réutilisées, puis repli Kokoro jusqu'au 27.
+- Programmation du 21 déc. : aucun post existant ce jour-là sur les quatre marques avant la session. Prochaine vidéo 1 (22 déc.) = La Coloc ép. 12, vidéo 2 = Mamie Jo ép. 12. Heures : TikTok 11:01, YouTube 11:18, Instagram 11:40 ; YouTube 18:14, TikTok 18:34, Instagram 18:49.
+
 ## Ce qui marche
+- **Un épisode publié seul fait démarrer un compte TikTok neuf (3 comptes sur 3, 20 déc.)** : 576 vues (Mamie Jo ép. 9), 167 (Coloc ép. 10), 170 (Téléporteur ép. 11), contre 0 à 11 pour les rafales d'ouverture. Ne plus jamais publier en rafale.
 - **La Coloc sur TikTok (piste, 1 cas, 19 déc.)** : débat d'argent entre colocs à réponse en un mot (« entier ou moitié ? ») + « tague celui qui… » = premier départ du compte (166 vues, 8 j'aime à 34 h contre 0 à 2). Mécanisme repris à l'ép. 11 (« il paie, ou pas ? »).
 - **Mamie Jo trash sur TikTok (piste forte, 1 cas, 17 déc. ; arrêt à 564 vues à 52 h)** : dépense absurde de Léo + démontage en règle dès 4,9 s + règle à enregistrer = 560 vues et 17 j'aime à 28 h sur un compte neuf (3 à 10 vues pour les autres). À confirmer avec l'ép. 10.
 - **Le Téléporteur, l'argent du logement (piste, 16 déc.)** : loyer au m² 1 127 vues, caution 489, contre 111 à 382 pour les épisodes de Noël. Confirmé ou non par l'ép. 10 (loyer au m² par ville).
@@ -483,6 +506,7 @@
 - **Confirmé (6 vidéos, 19-21 nov.)** : Remotion + vrais instruments = 7,2 à 9,6 s vues Instagram (médiane ≈ 9 s, 54-62 %), contre ~6 s de médiane bl.py ; record de portée Instagram (Secret Santa, 186 comptes). Garder Remotion.
 
 ## Ce qui ne marche pas
+- **BudgetLoyer en 30 s en mode tutoriel (3 épisodes, 20 déc.)** : 7 à 9 s vues et 114 à 169 vues, que l'accroche soit datée, raccourcie ou racontée en enquête. À partir de l'ép. 4, essai d'une scène jouée entre personnages ; si elle reste sous 10 s, proposer au propriétaire de changer la série.
 - **Refaire le sujet d'un succès ne refait pas sa portée (19 déc.)** : loyer au m² 1 127 vues à l'ép. 3 du Téléporteur, 173 à l'ép. 10, avec la même durée vue (16,9 s). Sur Instagram, la rétention ne suffit plus à expliquer la portée : 0 partage sur les 26 derniers Reels.
 _Rien de confirmé pour l'instant._
 - **La Coloc, rituels de mi-décembre (14 déc., 3 épisodes)** : Secret Santa 208, étrennes 121, repas de Noël 105 vues ; seul le chauffage tient la rétention (19 s). Les rituels « qui donne combien ? » ne suffisent plus : tester la nostalgie ou un choix de vie (studio ou coloc, ép. 8) avant de changer la formule.
@@ -618,6 +642,8 @@ _Rien de confirmé pour l'instant._
 102. Le Téléporteur ép. 11 « Le loyer divisé par 8 » (19 déc. soir, 31,6 s ; TikTok sans marque 23,3 s) : **argent du logement + escalade par multiplication** (loyer 400 → 200 → 100 €, 8 colocs, puis 8 machines et 7 200 €) avec la facture gardée pour la fin : Instagram > 400 vues et > 15 s vues à 48 h ? Et **premier épisode publié seul sur @vaskgary** : plus de 100 vues à 48 h ?
 103. La Coloc ép. 11 « Le mec qui squatte » (20 déc. matin, 42,3 s ; TikTok sans marque 34,7 s) : **débat à réponse en un mot** (« il paie, ou pas ? ») + **personnage muet visible dès l'image 0 et révélé à la fin** (Hugo et son assiette) + « tague le couple qui squatte » : TikTok > 166 vues à 34 h (ép. 10) ? Instagram > 200 vues et > 18 s vues à 48 h ?
 104. Mamie Jo ép. 11 « Plus cher à la caisse ? » (20 déc. soir, 44,2 s ; TikTok sans marque 38,5 s) : **situation que tout le monde vit** (les courses, pas un achat à 1 000 € ni un train) + pique visuelle (Léo en poire) + règle et amende à enregistrer : TikTok > 300 vues à 48 h et au moins un partage ? Instagram > 13 s vues ?
+105. BudgetLoyer en 30 s ép. 4 « Il débarque le 26 décembre » (21 déc. matin, 31,9 s) : **le méchant présente le produit** (Monsieur Découvert sonne à la porte, valise faite, et énumère vexé ce qui l'empêche d'entrer) au lieu du narrateur + réponse en une date : Instagram > 10 s vues et > 150 vues à 48 h, contre 7-9 s pour les ép. 1 à 3 ?
+106. Le Téléporteur ép. 12 « Chambre d'aliens » (21 déc. soir, 34,2 s ; TikTok sans marque 27,0 s) : **argent du logement + foule qui grossit (1, 3, 10 aliens)** + gag visuel hors sujet à mi-parcours (« Il pond. ») + règle vraie en guise de facture (sous-louer sans accord écrit) : Instagram > 300 vues et > 15 s vues à 48 h ; TikTok @vaskgary > 170 vues à 25 h (ép. 11) ?
 69. Piste de la veille (startups.co.uk, 1er déc.) : « montage mois par mois qui contredit une phrase » sans le son sous droits, pour un épisode de fin d'année (ex. Mamie Jo ou La Coloc : « on n'a rien économisé cette année » → 12 cases qui prouvent le contraire), vers le 28-31 déc.
 
 ## Calendrier des temps forts (à revérifier avant usage)
