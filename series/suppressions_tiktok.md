@@ -54,4 +54,6 @@ Vérifié le 19 déc. 2026 au soir : aucun nouvel épisode supprimable. Le Tél�
 
 Vérifié le 20 déc. 2026 au soir : aucun nouvel épisode supprimable. La Coloc ép. 11 (20 déc. 10:17) et Mamie Jo ép. 11 (20 déc. 17:18) sont publiés seulement sur le compte de leur série. Total inchangé : 24 vidéos à supprimer par le propriétaire.
 
+Vérifié le 21 déc. 2026 au soir : aucun nouvel épisode supprimable. Le Téléporteur ép. 12 (21 déc. 18:34) est publié seulement sur @vaskgary. Total inchangé : 24 vidéos à supprimer par le propriétaire.
+
 ## Supprimé
