@@ -77,3 +77,4 @@ Le moteur est `musique.py` (classe `Track`). La règle audio douce du PLAYBOOK s
 | 2026-12-21 | BudgetLoyer en 30 s ép. 4 (Monsieur Découvert s'invite) | suspense + roi_montagne | E | 123 | 3374 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-12-23 | BudgetLoyer en 30 s ép. 5 (réveillon, mode Foyer) | bossa + vive_le_vent | F | 124 | 6002 | v3.1 (sf2 + voix) | à mesurer |
 | 2026-12-25 | BudgetLoyer en 30 s ép. 6 (l'argent de Noël, objectif d'épargne) | pizzicato + ode_joie | G | 118 | 6106 | v3.1 (sf2 + voix) | à mesurer |
+| 2026-12-27 | BudgetLoyer en 30 s ép. 7 (le 27 décembre, bilan du mois) | jeu_tele + marche_turque | D | 109 | 5648 | v3.1 (sf2 + voix) | à mesurer |

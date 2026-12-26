@@ -1,0 +1,9 @@
+# Le Téléporteur à loyer · ép. 15 « Le Gary de 2027 » (27 déc. 2026, vidéo 2) — modèle le plus récent
+
+Modèle : `series/teleporteur/ep14/`. 1080x1920, 24 fps, 29,9 s (TikTok sans marque 21,9 s, coupé sur la chute de Gary).
+
+- « 2027, c'est MON année ! » : Gary règle sa machine sur le 1er janvier 2027 pour voir s'il sera riche. Le Gary de 2027 sort du portail… dans un carton « MAISON 2027 » (rappel de l'ép. 1), avec un pansement sur le casque, toutes ses résolutions ratées, et il vient chercher le loyer de janvier. Chute : « s'il est fauché en 2027… alors moi aussi ?! ».
+- Nouveaux éléments : `machine()` (anneau sur pieds avec compteur de date 2026 → 2027 et voyants), `sign2027()` (pancarte en carton), `carton()` (boîte, face avant et arrière pour mettre Gary dedans), `P27` + `gary27()` (palette délavée + `bandage()`), `resolutions()` (liste rayée « RATÉ » ligne par ligne, `RES`), `rentBill()` (« LOYER · Janvier 2027 · À PAYER »), `phone()` « Objectif d'épargne 2027 » (montants d'exemple). Nouveau locuteur `GARY 2027` (pastille grise) dans `VO`/`WHO`.
+- Plans : A (0-5,6) pancarte et machine ; B (5,6-7,4) Vask ; C (7,4-12) portail, atterrissage dans le carton ; C2 (12-14,4) Vask « Il habite dans un carton. » ; D (14,4-18,6) résolutions et facture ; E (18,6-21,9) chute de Gary ; F (21,9-27,5) Vask + téléphone (seul plan avec BudgetLoyer) ; G carte de fin.
+- **Voix : Kokoro** (`gen_voices_kokoro.py` : Gary = ff_siwis 0,5 + bm_lewis 0,5 à 1,12 ; Vask = ff_siwis 0,4 + pm_alex 0,6 à 0,92 ; Gary 2027 = ff_siwis 0,45 + bm_george 0,55 à 1,0), puis `prep_voices.py` (TEMPO 1.08, PAUSE .2). Crédits ElevenLabs épuisés jusqu'au 27 déc. vers 13:48. À refaire en ElevenLabs (Julien, Léon) dès que possible.
+- Musique : `audio.py` recalé (thème au début, silence sous les répliques de Vask, oompah des résolutions, trombone triste après la chute, Rhodes sous Vask, finale).
