@@ -1,0 +1,8 @@
+# La Coloc · ép. 15 « La résolution de 2027 » (28 déc. 2026, matin) — **modèle le plus récent**
+
+Modèle ép. 14 (salon, sapin allumé, Hugo visible dès l'image 0). Résolution 2027 de la coloc : une caisse commune pour les courses (50 € chacun). Momo met sa part « demain » ; tacles réciproques (Bastien : « au Québec vous tenez à -40… mais pas une résolution ? » / Momo : « ta famille t'appelle tous les jours pour vérifier tes dépenses ! ») ; Inès vide déjà la caisse (chips 3 € + bougie 19 €, « c'est qu'une fois ») ; plan muet `hugo` : « CHIPS : 0 » ; BudgetLoyer mode Foyer « courses de janvier » 150 € (Momo 0 / 50 €, il reste 78 €, montants d'exemple, seul plan avec la marque) ; Momo : « Ma vraie résolution 2027 : commencer mes résolutions… en 2028. » ; Inès : « T'as tenu combien ? Trois minutes ? » ; Momo : « Quatre. Un record. » ; plaque « Résolution de Momo · Tenue : 4 minutes. Record. ». Fin : « Ta résolution 2027 : tu la tiens combien de temps ? réponds en jours ».
+- Table basse : bocal « caisse commune » (pièces, billets, étiquette), paquet de chips, bougie verte allumée (`ép. 15` dans salon.js) ; stock de rouleaux masqué (`T.stock = 999`).
+- Cartes (ui.js) : tableau « RÉSOLUTION 2027 · TENUE COMBIEN ? » dès l'image 0, « CAISSE COMMUNE · COURSES », ticket (chips + bougie, caisse 100 → 78 €), carte Foyer. HITS : -40 EGO, -30 EGO, -22 € CAISSE, CHIPS : 0.
+- **Voix : 9 nouvelles prises ElevenLabs** (flow J57520Z1UaO4w2RvtcHU, 27 déc. 2026 ; `newraw/`, `words_api.json`) + i3 archivée (ép. 12 « Allez : BudgetLoyer, mode Foyer. »). `TEMPO=1.08 PAUSE=.17 prep_voices.py`, puis i3 ajoutée à dur.json / lips.json. 38,4 s (TikTok sans marque ≈ 34 s).
+
+---
