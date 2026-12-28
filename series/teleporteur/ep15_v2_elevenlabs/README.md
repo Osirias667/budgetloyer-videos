@@ -1,0 +1,3 @@
+# Téléporteur ép. 15 · version 2 (voix ElevenLabs, refaite le 28 déc. 2026)
+
+Demande du propriétaire (28 déc.) : les voix Kokoro de l'ép. 15 n'étaient « pas comme d'habitude ». Mêmes images que `../ep15/` ; seuls `main.js` (horaires des répliques et sous-titres) et les voix changent : 8 prises ElevenLabs (flow J57520Z1UaO4w2RvtcHU ; Julien pour Gary et Gary 2027, Léon pour Vask ; texte en français sans balise, sauf [tired] pour Gary 2027), `TEMPO=1.08 PAUSE=.2`, g3 accélérée de 9 % pour finir avant le plan 21,9 s. Fichiers : `videos/2026-12/budgetloyer_teleporteur_ep15_v2.mp4` et `videos/tiktok-teleporteur/teleporteur_ep15_tiktok_v2.mp4`. Pour rendre : copier `../ep15/` puis ces fichiers par-dessus.
