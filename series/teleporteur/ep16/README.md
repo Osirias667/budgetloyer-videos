@@ -1,0 +1,9 @@
+# Le Téléporteur à loyer · ép. 16 « Le Nouvel An 24 fois » (29 déc. 2026, vidéo 2) — modèle le plus récent
+
+Modèle : `series/teleporteur/ep15/`. 1080x1920, 24 fps, 30,2 s (TikTok sans marque 22,9 s, coupé sur la chute de Gary).
+
+- Pour le 31, Gary règle sa machine sur « 31/12 23:59 » : il veut fêter le Nouvel An 24 fois, un fuseau horaire à la fois. Vask : « Et l'entrée, c'est combien ? ». Gary entre et ressort du portail en boucle (« Bonne année ! » ×3, compteur BONNE ANNÉE ×1 → ×24), un chapeau de fête de plus à chaque minuit. Ticket « ENTRÉES DU 31 » : 24 × 30 € = 720 € (montants d'exemple), dont la queue se déroule jusqu'au sol. Chute : « et le loyer de janvier, je le paie… avec quoi ?! », la pile de chapeaux s'effondre. Vask (indicatif) : « Ou alors… on se fixe un repère Réveillon. Sur BudgetLoyer.com. »
+- Nouveaux éléments : `partyHat()` (cône rayé + pompon, 5 couleurs), `hatStack(P, n, t, fall)` (pile de chapeaux sur le casque de Gary, qui oscille puis s'effondre), `confetti()`, `counter()` (« BONNE ANNÉE ×n »), `receipt()` (ticket des entrées + tampon du total), `tail()` (queue du ticket), `machine()` avec affichage horaire, `phone()` « Repère Réveillon 60 € ». `HOPS` = instants des sorties du portail.
+- Plans (`CUTS`) : A 0-5,4 ; B 5,4-7,6 Vask ; C 7,6-12,4 tournée des minuits ; C2 12,4-14,9 Vask ; D 14,9-19,4 ticket ; E 19,4-22,9 chute (fin de la version sans marque) ; F 22,9-27,6 Vask + téléphone (seul plan avec BudgetLoyer) ; G carte de fin.
+- **Voix : 7 nouvelles prises ElevenLabs** (flow pJzP6R9IytqILPDhUh0i, eleven_v4 ; Gary = Julien, Vask = Léon), `prep_voices.py` (TEMPO 1.08, PAUSE .2) avec `words_raw.json`.
+- Musique : `audio.py` recalé (thème festif, xylo à chaque minuit, oompah du ticket, trombone triste quand les chapeaux tombent, Rhodes sous Vask, finale).
