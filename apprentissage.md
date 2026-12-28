@@ -599,6 +599,23 @@
 - **Voix** : crédits ElevenLabs rechargés (30 027 caractères) ; 18 prises pour les deux épisodes (≈ 1 060 crédits).
 - Programmation du 28 déc. : aucun post existant ce jour-là sur les quatre marques avant la session. Prochaine vidéo 1 (29 déc.) = BudgetLoyer en 30 s ép. 8, vidéo 2 = Téléporteur ép. 16. Lundi 28 au soir : bilan hebdomadaire de la semaine du 21 au 27 déc.
 
+## Analyse du 28 décembre 2026 (lundi soir, 14 derniers jours ; programmation du 29 déc.)
+- **Instagram (vues / comptes / durée vue / part > 3 s)** :
+  - **Téléporteur ép. 15 (Kokoro, Gary de 2027) à ~28 h : 119 / 103 / 9,2 s / 67,0 %** : meilleure durée vue et meilleure part > 3 s de la série depuis l'ép. 12 malgré Kokoro → hypothèse 118 **validée sur la rétention** (> 8,1 s), **infirmée sur la portée** (< 135 à 28 h, à revoir à 48 h).
+  - BudgetLoyer en 30 s ép. 7 (Kokoro) à ~34 h : 115 / 108 / 7,3 s / 58,3 % → 117 **infirmée** (< 8 s ; ≈ 130 vues possibles à 48 h).
+  - Mamie Jo ép. 14 à ~51 h : 105 / 100 / 5,6 s / 51 % (116 infirmée). La Coloc ép. 14 à ~59 h : 120 / 109 / 9,2 s / 46,7 % (115 infirmée sur Instagram).
+  - Épisodes du 28 déc. (La Coloc ép. 15, Mamie Jo ép. 15) : publiés, pas encore dans les stats. 0 partage, 0 enregistrement sur les 28 derniers Reels.
+- **TikTok (TKPO07 = vues)** : @vaskgary Téléporteur ép. 15 = **87 vues à ~29 h** (ép. 11 à 14 : 182-252) → 118 **infirmée sur TikTok** (< 245) : 1re baisse nette du compte le plus régulier (sujet « 2027 » abstrait, voix Kokoro, ou simple lenteur de départ : revoir à 48 h). @coloc.de.choc29 ép. 14 = 226 (ép. 13 : 242). @MamieJoTeConseille ép. 14 = 79 (ép. 13 : 82). @budgetloyer : BudgetLoyer en 30 s ép. 4 à 7 = **0 vue** (4e semaine de suite).
+- **YouTube** : 0 à 7 vues par Short (La Coloc ép. 14 : 7, BudgetLoyer en 30 s ép. 6 : 2, le reste 0-1).
+- Comparaison des séries (Instagram, quinzaine) : Téléporteur ≈ 119-255 > La Coloc ≈ 120-132 > BudgetLoyer en 30 s ≈ 106-130 > Mamie Jo ≈ 105-276 (en chute). TikTok : Coloc ≈ 226-242 > Téléporteur ≈ 87-252 > Mamie Jo ≈ 79-104 > @budgetloyer = 0.
+- Publication : les 6 posts du 28 déc. sont publiés (TikTok Coloc ép. 15 11:09 et Mamie Jo ép. 15 20:17 : PUBLISHED, seulement sur le compte de leur série).
+- 5 dernières descriptions relues (28 déc. Mamie Jo ép. 15 et Coloc ép. 15, 27 déc. Téléporteur ép. 15 et BudgetLoyer en 30 s ép. 7, 26 déc. Mamie Jo ép. 14) : format tenu, CTA 2 sur 5 → 29 déc. : oui pour BudgetLoyer en 30 s (règle de la série), non pour le Téléporteur.
+- Veille formats (lue le 28 déc.) : gensdinternet.fr (16 déc. 2026, rapport TikTok « Next 2027 ») : 1re force = attention sur la durée par personnages récurrents, univers et rendez-vous réguliers (séries verticales, micro-drames ; exemple d'une série de 57 épisodes à plus de 430 millions de vues) ; 2e force = nostalgie intergénérationnelle. jai-un-pote-dans-la.com (8 déc. 2026) : « 2026 est le nouveau 2016 » tendance mondiale n° 1 de l'année. Repris : gag visuel qui s'accumule et rendez-vous de série (Téléporteur ép. 16), arc récurrent du méchant (BudgetLoyer en 30 s ép. 8).
+- Actu : temps fort à venir = réveillon de la Saint-Sylvestre (jeudi 31 déc.) ; aucun chiffre extérieur utilisé (montants d'exemple). Recherches « budget réveillon » et « ce qui change au 1er janvier 2027 » : pas de source récente lue retenue (APL et loyers impayés 2027 : articles de mars 2026, hors fenêtre).
+- **Voix** : 16 nouvelles prises ElevenLabs (≈ 820 crédits ; 28 546 restants avant la session) : retour aux voix de la bible pour les deux épisodes.
+- budgetloyer.com/pricing toujours non lisible (refus de l'outil) : aucun prix cité.
+- Programmation du 29 déc. : aucun post existant ce jour-là sur les quatre marques avant la session. Prochaine vidéo 1 (30 déc.) = La Coloc ép. 16, vidéo 2 = Mamie Jo ép. 16.
+
 ## Ce qui marche
 - **La Coloc sur TikTok, élément visuel dès l'image 0 (2 cas : 241 puis 222 vues, 25-27 déc.)** : Hugo et son assiette dès l'image 0 + gag muet à 9 s = 236 vues à 35 h sur @coloc.de.choc29, record du compte depuis l'ép. 10 (101-179). À garder dans chaque épisode de La Coloc.
 - **BudgetLoyer en 30 s en scène jouée (1 cas, 22 déc.)** : Monsieur Découvert qui s'invite (ép. 4) = 10,9 s vues sur Instagram, contre 7 à 9 s pour les 3 épisodes en tutoriel ; la portée reste à ~125. Gardé pour l'ép. 5 (suite directe).
@@ -634,6 +651,7 @@
 - **Confirmé (6 vidéos, 19-21 nov.)** : Remotion + vrais instruments = 7,2 à 9,6 s vues Instagram (médiane ≈ 9 s, 54-62 %), contre ~6 s de médiane bl.py ; record de portée Instagram (Secret Santa, 186 comptes). Garder Remotion.
 
 ## Ce qui ne marche pas
+- **Sujet « l'an prochain » abstrait sur @vaskgary (28 déc., 1 cas)** : Téléporteur ép. 15 (Gary de 2027) = 87 vues à 29 h contre 182-252 pour les ép. 11 à 14, alors que la durée vue Instagram monte (9,2 s). À confirmer à 48 h ; ép. 16 = retour à un gag visuel qui s'accumule sur un temps fort concret (le 31).
 - **TikTok @budgetloyer pour BudgetLoyer en 30 s (26 déc., 5 épisodes)** : 1, 3, 0, 0, 0 vues pour les ép. 2 à 6. Le contenu de marque n'y est plus diffusé ; à remonter au propriétaire.
 - **Épisodes écrits autour de prises archivées (26 déc., Téléporteur ép. 14)** : 7,7 s vues sur Instagram, pas mieux que Kokoro ; la contrainte d'écriture coûte plus que la voix ne rapporte.
 - **Voix Kokoro sur Instagram (4 cas sur 4, 25 déc.)** : Mamie Jo ép. 13 = 7,8 s, Téléporteur ép. 13 = 8,1 s, BudgetLoyer en 30 s ép. 5 = 5,1 s, ép. 6 à mesurer. Ancienne note (24 déc.) : Téléporteur ép. 13 = 7,6 s vues (ép. 12 : 13,5 s au même âge) ; BudgetLoyer en 30 s ép. 5 = 5,1 s (ép. 4 : 10,9 s). Sur TikTok, @vaskgary tient (234 vues). Tant que les crédits manquent, préférer des prises ElevenLabs archivées à Kokoro pour les personnages qui en ont.
@@ -842,6 +860,15 @@ _Rien de confirmé pour l'instant._
 - Nouveaux éléments dans `bl.py` (12 nov.) : `carte_perso`, `billet_perso` (objets parlants génériques, visage commun `_face`), `bg_ring` (ring de match).
 
 ## Bilans hebdomadaires
+### Semaine du 21 au 27 décembre 2026 (bilan du lundi 28)
+- Instagram : **semaine en recul**. Médiane de portée ≈ 121 vues sur 14 Reels (105 à 276), contre ≈ 141 la semaine précédente ; **aucun Reel au-dessus de 300 vues** (contre 2 au-dessus de 1 000). Durée vue médiane ≈ 8,1 s (5,1 à 14,7 s), contre ≈ 14 s. 0 partage sur toute la semaine.
+- Par série (Instagram) : Téléporteur ≈ 158 vues en moyenne (255, 135, 122, 119) ; Mamie Jo ≈ 165 (276, 113, 105) ; La Coloc ≈ 127 (132, 129, 120) ; BudgetLoyer en 30 s ≈ 115 (130, 106, 107, 115).
+- TikTok : @coloc.de.choc29 progresse (102 → 242 → 226) ; @vaskgary tient puis chute (250, 237, 252, puis 87 à 29 h pour l'ép. 15) ; @MamieJoTeConseille stagne (79-94) ; @budgetloyer à 0 vue pour toute la série 4.
+- YouTube : 0 à 12 vues par Short.
+- Ce qui a marché : le débat de logement à réponse courte en début de semaine (Téléporteur ép. 12 « chambre d'aliens » 255, Mamie Jo ép. 12 « tu bosses le 25 » 276) ; sur TikTok, un élément visuel dès l'image 0 (Hugo, La Coloc 241-226).
+- Ce qui n'a pas marché : la semaine de Noël (23-27 déc.) avec voix Kokoro puis archivées (crédits ElevenLabs épuisés), épisodes récapitulatifs écrits autour de prises archivées, BudgetLoyer en 30 s sur @budgetloyer.
+- Changement décidé pour la semaine du 28 déc. au 3 janv. : voix ElevenLabs neuves sur chaque épisode (crédits rechargés) ; un gag visuel qui s'accumule et un temps fort concret (Saint-Sylvestre, 1er janvier, soldes du 6 janv.) plutôt que des sujets abstraits ; garder l'élément intrigant dès l'image 0 ; signaler de nouveau au propriétaire le compte @budgetloyer à 0 vue (à vérifier dans TikTok Studio ou décider d'un autre compte pour la série 4).
+
 ### Semaine du 14 au 20 décembre 2026 (bilan du lundi 21)
 - Instagram : médiane de portée ≈ 141 vues sur 14 Reels (105 à 1 393), égale à la semaine précédente, mais **2 Reels au-dessus de 1 000 vues** (La Coloc ép. 11, 1 393 ; Téléporteur ép. 11, 1 132) contre 1, et Mamie Jo ép. 11 à 371 (record de la série depuis l'ép. 1). Durée vue médiane ≈ 13 s (7,0 à 23,2 s, hors valeur aberrante de 79,8 s de Mamie Jo ép. 9), contre ≈ 11,8 s.
 - Par série : Téléporteur ≈ 482 vues en moyenne sur 3 épisodes (141, 173, 1 132) ; La Coloc ≈ 450 (127, 140, 141, 1 393) ; Mamie Jo ≈ 188 (105, 122, 153, 371) ; BudgetLoyer en 30 s ≈ 136 (169, 114, 124), toujours la plus basse en durée vue (7-9 s).

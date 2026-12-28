@@ -68,4 +68,6 @@ Vérifié le 26 déc. 2026 au soir : aucun nouvel épisode supprimable. La Coloc
 
 Vérifié le 27 déc. 2026 au soir : aucun nouvel épisode supprimable. Le Téléporteur ép. 15 (27 déc. 16:57, @vaskgary, PUBLISHED) est publié seulement sur le compte de sa série ; BudgetLoyer en 30 s ép. 7 (27 déc. 11:10, @budgetloyer) n'est pas concerné (série de la marque). Total inchangé : 24 vidéos à supprimer par le propriétaire.
 
+Vérifié le 28 déc. 2026 au soir : aucun nouvel épisode supprimable. La Coloc ép. 15 (28 déc. 11:09, @coloc.de.choc29, PUBLISHED) et Mamie Jo ép. 15 (28 déc. 20:17, @MamieJoTeConseille, PUBLISHED) sont publiés seulement sur le compte de leur série. Total inchangé : 24 vidéos à supprimer par le propriétaire.
+
 ## Supprimé
