@@ -1,0 +1,8 @@
+# Les conseils de Mamie Jo · ép. 16 « Tu t'abonnes à la salle ? » (30 déc. 2026, soir) — modèle le plus récent
+
+Modèle : ép. 15. 46,0 s. Léo : « Mamie ! Résolution 2027 : je m'abonne à la salle de sport. Engagement douze mois ! » ; Mamie : « T'as tenu trois jours au yoga. T'es pas sportif, mon Léo. T'es mécène. » (tampon MÉCÈNE).
+- Étapes : 1) seuls les motifs de résiliation écrits dans le contrat comptent (déménagement, chômage…) ; 2) abonnement pris en ligne : résiliation en 3 clics (« Résilier votre contrat », infos, « Confirmer ») ; 3) contrat reconduit tacitement : la salle doit prévenir par écrit, au plus tôt 3 mois et au plus tard 1 mois avant la date limite ; sinon résiliation immédiate et gratuite. Chiffre : 3 clics.
+- Source (lue le 29 déc. 2026) : justice.fr/fiche/on-resilier-contrat-prestation-services-tacite-reconduction (mise à jour le 20 mars 2026 ; cite la salle de sport et le décret n° 2023-417). Recoupé : inc-conso.fr (vérifié le 12/12/2025) pour les motifs « exactement aux cas stipulés ». Écarté : résiliation pour santé (Que Choisir, formulée comme recommandation de la CCA), droit de rétractation (aucune source lue).
+- Nouveaux accessoires : `gymContract()` (avec cases « motifs »), `dumbbell()`, `clickPhone()` (3 boutons) ; `letter()` prend un 2e texte.
+- Scène `brand` : repère « Sport » 24 € / 30 € (montants d'exemple). Noms `brand` / `end` et pastille `if (b > 0) {` gardés pour `outils/tiktok_sans_marque.py`.
+- **Voix : 9 nouvelles prises ElevenLabs** (flow 73b18djHmR4lgHWUaR2p ; Grandma Clo, Léo = Julien), `TEMPO=1.1 PAUSE=.2 prep_voices.py` (mot « then » de la balise retiré de words.json).
