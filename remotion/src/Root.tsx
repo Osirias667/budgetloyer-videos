@@ -27,6 +27,7 @@ import {A_DURATIONS as A23D, BudgetLoyer30sEp5} from './episodes/2026-12-23';
 import {A_DURATIONS as A25D, BudgetLoyer30sEp6} from './episodes/2026-12-25';
 import {A_DURATIONS as A27D, BudgetLoyer30sEp7} from './episodes/2026-12-27';
 import {A_DURATIONS as A29D, BudgetLoyer30sEp8} from './episodes/2026-12-29';
+import {A_DURATIONS as A31D, BudgetLoyer30sEp9} from './episodes/2026-12-31';
 import {Galerie} from './Galerie';
 
 type EpProps = {durations: number[]; audio?: string};
@@ -78,5 +79,6 @@ export const RemotionRoot: React.FC = () => (
     {ep('budgetloyer-30s-ep06', BudgetLoyer30sEp6 as React.FC<EpProps>, A25D)}
     {ep('budgetloyer-30s-ep07', BudgetLoyer30sEp7 as React.FC<EpProps>, A27D)}
     {ep('budgetloyer-30s-ep08', BudgetLoyer30sEp8 as React.FC<EpProps>, A29D)}
+    {ep('budgetloyer-30s-ep09', BudgetLoyer30sEp9 as React.FC<EpProps>, A31D)}
   </>
 );

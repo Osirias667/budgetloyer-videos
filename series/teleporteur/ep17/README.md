@@ -1,0 +1,9 @@
+# Le Téléporteur à loyer · ép. 17 « La pause du 31 » (31 déc. 2026, vidéo 2) — modèle le plus récent
+
+Modèle : `series/teleporteur/ep16/`. 1080x1920, 24 fps, 28,0 s (TikTok sans marque 21,2 s, coupé sur la chute de Gary).
+
+- Au 1er janvier, « tout augmente » (note au mur, sourcée : gaz +3,9 % au prix repère, lettre verte 1,67 € ; moneyvox.fr, ymanci.fr, francetransactions.com, 22-23 déc. 2026). Gary met le temps sur pause à 31/12 23:59:59 avec une télécommande : le monde se fige (confettis, pluie, feux d'artifice, guirlandes, teinte bleutée, badge « ‖ PAUSE »). Vask : « Et la pause, elle coûte combien ? » puis « Ta machine est branchée sur le compteur. » Facture de la pause : 1 950 € d'électricité + 50 € d'antigel temporel = 2 000 € (montants d'exemple). Chute : Gary relance le temps, « 1ER JANVIER », avalanche d'enveloppes (loyer, gaz +3,9 %, timbres 1,67 €, factures) ; fin de la version sans marque. Vask (indicatif) : « Ou alors… on regarde ce qu'il nous reste ce mois. Sur BudgetLoyer.com. » (téléphone « Il te reste ce mois 412 € », exemple).
+- Nouveaux éléments : `janNote()`, `remote()` (+ `gHand()` = main avant de Gary), `frozenConfetti()`, `fireworks()`, `pauseBadge()`, `meter()` (compteur qui tourne), `receipt()` « FACTURE DE LA PAUSE », `envelope()` + `avalanche()`, `tint()`, temps du monde `wt(t)` figé entre `TF` et `TU`.
+- Plans (`CUTS`) : A 0-5 ; B 5-7 Vask ; C 7-11,6 la pause ; C2 11,6-14 Vask + compteur ; D 14-17,4 facture ; E 17,4-21,2 relance + avalanche (fin sans marque) ; F 21,2-25,5 Vask + téléphone (seul plan avec BudgetLoyer) ; G carte de fin.
+- Voix : 7 nouvelles prises ElevenLabs (flow VS8edi0wamwidJmixSXv, eleven_v4 ; Gary = Julien, Vask = Léon), `prep_voices.py` (TEMPO 1.08, PAUSE .2).
+- Musique : `audio.py` recalé (la musique s'arrête net au gel, boîte à musique pendant la pause, oompah de la facture, dégringolade au xylo pendant l'avalanche, trombone triste, Rhodes sous Vask, finale ; pluie coupée pendant la pause).
