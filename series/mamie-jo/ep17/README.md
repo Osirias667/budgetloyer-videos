@@ -1,0 +1,8 @@
+# Les conseils de Mamie Jo · ép. 17 « Ta mutuelle augmente ? » (1er janv. 2027, soir) — modèle le plus récent
+
+Modèle : ép. 16. 45,6 s. Léo : « Mamie ! Ma mutuelle augmente de huit pour cent. Tant pis, je paie. C'est la vie ! » ; Mamie : « Tu changes de forfait pour deux gigas de plus… mais ta mutuelle, tu la gardes comme un vieux pull ? T'es pas fidèle, mon Léo. T'es une vache à lait. » (pull moche puis tampon VACHE À LAIT).
+- Étapes : 1) contrat de plus d'un an : résiliation quand tu veux, sans frais ni justificatif ; 2) la nouvelle mutuelle peut prévenir l'ancienne, tu signes ; 3) effet un mois après réception de la demande, compare avant pour ne pas rester sans mutuelle. Chiffre : 1 an.
+- Sources (lues le 31 déc. 2026) : selectra.info/assurance/mutuelle-sante/resiliation (mise à jour le 27 août 2025) ; inc-conso.fr (résiliation infra-annuelle) ; justice.fr/fiche/assurance-habitation-resiliation-contrat (1er juil. 2023, même délai d'un mois) ; hausse 2027 ≈ 8 % (médiane, baromètre Addactis, jechange.fr, 4 oct. 2026 ; economiematin.fr, 13 déc. 2026, donne une répartition différente, d'où « ≈ +8 % (médiane) »).
+- Nouveaux accessoires : `mutuelleCard()` (en-tête, gros chiffre, sous-titre, couleur), `switchCards()` (nouvelle → enveloppe → ancienne).
+- Scène `brand` : repère « Santé » 48 € / 60 € (montants d'exemple). Noms `brand` / `end` et pastille `if (b > 0) {` gardés pour `outils/tiktok_sans_marque.py`.
+- Voix : 9 nouvelles prises ElevenLabs (flow D5GL9lJ1oelRWevTjD1y ; Grandma Clo, Léo = Julien ; mp3 dans newraw/), `TEMPO=1.1 PAUSE=.2 prep_voices.py` (balises retirées de words.json).
