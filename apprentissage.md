@@ -668,8 +668,27 @@
 - Suppressions TikTok : aucun nouvel épisode supprimable (Téléporteur ép. 17 publié le 31 déc. à 19:57 sur @vaskgary seulement).
 - Programmation du 1er janv. : aucun post existant ce jour-là sur les quatre marques avant la session. Prochaine vidéo 1 (2 janv.) = BudgetLoyer en 30 s ép. 10, vidéo 2 = Téléporteur ép. 18.
 
+## Analyse du 1er janvier 2027 (vendredi soir, 14 derniers jours ; programmation du 2 janv.)
+- **Instagram (vues / comptes / durée vue / part > 3 s)** :
+  - **Téléporteur ép. 17 (la pause du 31, monde figé + avalanche) à ~26 h : 125 / 110 / 16,0 s / 70,0 %** : meilleure durée vue du compte depuis le 9 déc. ; portée au niveau de l'ép. 16 au même âge (148 à 28 h) → hypothèse 126 en bonne voie (> 14 s ; 148 vues à confirmer à 48 h).
+  - BudgetLoyer en 30 s ép. 9 (gaz, Découvert s'installe) à ~35 h : 114 / 103 / 12,3 s / 63,5 % → 125 en bonne voie (> 11 s ; ≈ 125 vues).
+  - La Coloc ép. 16 à ~58 h : 128 / 111 / 13,3 s / 40,5 % → 123 **validée sur Instagram** (> 11 s, ≈ 130 vues).
+  - **Mamie Jo ép. 16 (salle de sport) à ~50 h : 19 / 18 / 4,1 s / 38,9 %** : contrairement à l'ép. 15 (12 → 125 vues entre 26 et 50 h), pas de rattrapage → 124 **infirmée**. 2e épisode sur 3 sous 20 vues à 26 h.
+  - Téléporteur ép. 16 à ~76 h : 294 / 15,8 s (stable). Épisodes du 1er janv. (La Coloc ép. 17, Mamie Jo ép. 17) : publiés, pas encore dans les stats. 0 partage, 0 enregistrement sur les 28 derniers Reels.
+- **TikTok (TKPO07 = vues)** : **@vaskgary Téléporteur ép. 17 = 240 vues à ~24 h** (ép. 16 : 225 à 27 h) → 126 **validée** (> 225) ; ép. 16 = 237, ép. 14 = 256 : le compte tient 200-256 à chaque épisode. @coloc.de.choc29 ép. 16 = 217 à ~58 h, ép. 15 = 226 (plateau 217-245). @MamieJoTeConseille ép. 16 = 40 à ~50 h, ép. 15 = 54 (ép. 10-12 : 98-106) : baisse continue. @budgetloyer : BudgetLoyer en 30 s ép. 6 à 9 = 0 vue.
+- **YouTube** : Coloc ép. 14 = 19 vues, Téléporteur ép. 15 = 14, Mamie Jo ép. 15 = 9 (81 % de rétention sur Mamie Jo ép. 14), le reste 0-4.
+- Comparaison des séries (quinzaine) : Instagram Téléporteur ≈ 120-294 > La Coloc ≈ 112-128 ≈ BudgetLoyer en 30 s ≈ 114-128 > Mamie Jo ≈ 19-125 ; rétention Instagram Téléporteur 16,0 s > La Coloc 13,3 s > BudgetLoyer en 30 s 12,3 s > Mamie Jo 4,1-12,3 s. TikTok Téléporteur ≈ 204-256 ≈ Coloc ≈ 217-245 > Mamie Jo ≈ 40-106 > @budgetloyer = 0.
+- **Lecture** : le Téléporteur à gag visuel qui s'accumule reste la série la plus forte sur les deux réseaux (3e épisode de suite au-dessus de 14 s sur Instagram et de 225 vues sur @vaskgary). Mamie Jo décroche à nouveau (ép. 16 sans rattrapage) : la décision de format proposée au propriétaire le 29 déc. redevient d'actualité. @budgetloyer ne diffuse toujours rien (0 vue depuis l'ép. 4).
+- 5 dernières descriptions relues (1er janv. Mamie Jo ép. 17 et Coloc ép. 17, 31 déc. Téléporteur ép. 17 et BudgetLoyer en 30 s ép. 9, 30 déc. Mamie Jo ép. 16) : format tenu, CTA 2 sur 5 (BudgetLoyer en 30 s ép. 9, La Coloc ép. 17 sur Instagram et YouTube) → 2 janv. : oui pour BudgetLoyer en 30 s (règle de la série), non pour le Téléporteur.
+- Veille formats (lue le 1er janv.) : que.es (30 déc. 2026, d'après la revue hebdomadaire de SocialPilot) : « desde el 2 de enero, el contenido de Año Nuevo deja de recibir impulso » ; « Los trends pican en 7 o 10 días » ; « Lo que aguanta es la estructura » ; formats de janvier : prédictions qui font débattre en commentaires, « #newyearnewme » (la salle de sport en janvier), listes de conseils qu'on enregistre. Repris : plus aucun cadrage « Nouvel An » à partir du 2 janv. ; situations de janvier (paie lointaine, défi à 0 €) ; question à réponse en un nombre.
+- Actu (lue le 1er janv.) : economiematin.fr (17 oct. 2026) : le « no spend challenge » bannit les achats non essentiels sur une période (« Loyer, factures, santé et alimentation restent autorisés ») → contexte du Téléporteur ép. 18 (rien de chiffré à l'écran). Recherches « ce qui change au 1er janvier 2027 » : déjà traitées les 30-31 déc. (gaz, timbre, mutuelles), rien de nouveau repris.
+- **Voix** : 16 nouvelles prises ElevenLabs (flow GdJFEkC50ewSWBaexjid, ≈ 1 900 crédits).
+- budgetloyer.com/pricing non lisible (demande d'autorisation restée sans réponse) : aucun prix cité.
+- Suppressions TikTok : aucun nouvel épisode supprimable.
+- Programmation du 2 janv. : aucun post existant ce jour-là sur les quatre marques avant la session. Prochaine vidéo 1 (3 janv.) = La Coloc ép. 18, vidéo 2 = Mamie Jo ép. 18.
+
 ## Ce qui marche
-- **Téléporteur, gag visuel qui s'accumule (confirmé à 48 h le 31 déc., 2 épisodes)** : ép. 16 = 294 vues, 15,8 s, 75,9 % sur Instagram et 229 sur @vaskgary ; ép. 17 (monde figé + avalanche) à mesurer. Garder une accumulation visible (objets qui s'empilent, foule, avalanche) dans chaque Téléporteur.
+- **Téléporteur, gag visuel qui s'accumule (confirmé à 48 h le 31 déc., 2 épisodes ; 3e cas le 1er janv.)** : ép. 16 = 294 vues, 15,8 s, 75,9 % sur Instagram et 229 sur @vaskgary ; ép. 17 (monde figé + avalanche) = 16,0 s et 70 % sur Instagram à 26 h, 240 vues sur @vaskgary à 24 h. Ép. 18 (bulle + colis qui s'empilent) à mesurer. Garder une accumulation visible (objets qui s'empilent, foule, avalanche) dans chaque Téléporteur.
 - **Prises ElevenLabs neuves + gag visuel qui s'accumule (30 déc., 4 séries)** : rétention Instagram 11,4 à 14,8 s pour les épisodes du 28-29 déc. (Téléporteur ép. 16 : 14,8 s, 72,6 %, 148 vues ; @vaskgary 225 vues à 27 h), contre 5-9 s la semaine de Noël en Kokoro ou prises archivées. À garder dans chaque épisode.
 - **La Coloc sur TikTok, élément visuel dès l'image 0 (2 cas : 241 puis 222 vues, 25-27 déc.)** : Hugo et son assiette dès l'image 0 + gag muet à 9 s = 236 vues à 35 h sur @coloc.de.choc29, record du compte depuis l'ép. 10 (101-179). À garder dans chaque épisode de La Coloc.
 - **BudgetLoyer en 30 s en scène jouée (1 cas, 22 déc.)** : Monsieur Découvert qui s'invite (ép. 4) = 10,9 s vues sur Instagram, contre 7 à 9 s pour les 3 épisodes en tutoriel ; la portée reste à ~125. Gardé pour l'ép. 5 (suite directe).
@@ -705,6 +724,7 @@
 - **Confirmé (6 vidéos, 19-21 nov.)** : Remotion + vrais instruments = 7,2 à 9,6 s vues Instagram (médiane ≈ 9 s, 54-62 %), contre ~6 s de médiane bl.py ; record de portée Instagram (Secret Santa, 186 comptes). Garder Remotion.
 
 ## Ce qui ne marche pas
+- **Mamie Jo, rechute (1er janv.)** : ép. 16 (salle de sport) = 19 vues et 4,1 s à 50 h sur Instagram, sans le rattrapage de l'ép. 15 ; 40 vues sur TikTok (ép. 10-12 : 98-106). 2 épisodes sur 3 sous 20 vues à 26 h : décision de format à reposer au propriétaire.
 - **Corrigé le 29 déc.** : Téléporteur ép. 15 (Gary de 2027) = 87 vues à 29 h mais 198 à 53 h sur @vaskgary : départ lent, pas un rejet du sujet. Ne pas juger un épisode de @vaskgary avant 48 h.
 - **Corrigé le 30 déc.** : Mamie Jo ép. 15 = 12 vues à 26 h mais 125 vues et 12,3 s à 50 h sur Instagram : départ lent. La chute reste réelle sur TikTok (47 vues).
 - **Mamie Jo en chute libre (29 déc., 4 épisodes ; corrigé le 30 déc. pour Instagram)** : Instagram 113 → 105 → 12 (ép. 13 à 15), TikTok 83 → 80 → 46, malgré le retour de Léo et des voix ElevenLabs. Ni la voix ni le sujet daté ne la relancent : décision de format à prendre par le propriétaire (proposée le 29 déc.).
