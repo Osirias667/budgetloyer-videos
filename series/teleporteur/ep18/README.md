@@ -1,0 +1,9 @@
+# Le Téléporteur à loyer · ép. 18 « Le bouclier anti-dépenses » (2 janv. 2027, vidéo 2) — modèle le plus récent
+
+Modèle : `series/teleporteur/ep17/`. 1080x1920, 24 fps, 28,7 s (TikTok sans marque 21,8 s, coupé sur la chute de Gary).
+
+- Défi « janvier à 0 € » (no spend challenge). Gary allume un bouclier-bulle autour de lui : pizza, étiquette « -50 % » et colis rebondissent dessus (compteur « BLOQUÉ ×3 »). Vask : « Et le bouclier, il a coûté combien ? » puis « Les pièces du bouclier… tu te les fais livrer. » (12 colis s'empilent derrière lui). Commande du bouclier : 289 € + 148 € + 43 € = 480 € (montants d'exemple). Chute : la bulle éclate, « JOUR 2 · −480 € », avalanche de colis sur Gary : « Le défi… je le commence en février ! » (fin de la version sans marque). Vask (indicatif) : « Ou alors… on se fixe un repère Achats en ligne. Sur BudgetLoyer.com. » (téléphone « Repère Achats en ligne 40 € », exemple).
+- Nouveaux éléments : `rulesNote()`, `bubble(cx, cy, t, k, burst)`, `pizza()`, `promoTag()`, `box()`, `incoming()` (objet qui rebondit sur la bulle), `blocked()` (compteur), `pile()` (colis qui s'empilent), `receipt()` « COMMANDE DU BOUCLIER », `avalanche()` de colis, `phone()` repère.
+- Plans (`CUTS`) : A 0-5 ; B 5-7 Vask ; C 7-11,6 bouclier et rebonds ; C2 11,6-14,7 Vask + colis ; D 14,7-18,6 commande ; E 18,6-21,8 la bulle éclate + avalanche (fin sans marque) ; F 21,8-26,2 Vask + téléphone (seul plan avec BudgetLoyer) ; G carte de fin.
+- Voix : 7 nouvelles prises ElevenLabs (flow GdJFEkC50ewSWBaexjid, eleven_v4 ; Gary = Julien, Vask = Léon), `prep_voices.py` (TEMPO 1.08, PAUSE .2).
+- Musique : `audio.py` recalé (xylo à chaque rebond, gamme montante des colis, oompah de la commande, dégringolade au xylo pendant l'avalanche, trombone triste, Rhodes sous Vask, finale ; pluie jusqu'à la carte de fin).
